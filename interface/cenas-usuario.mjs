@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — menu "Cenas" (biblioteca de CENAS DO USUÁRIO: tipos de cena novos que o Claude criou a pedido; motor\cenas.mjs)
+// Rowaize Editor — menu "Cenas" (biblioteca de CENAS DO USUÁRIO: tipos de cena novos que o Claude criou a pedido; motor\cenas.mjs)
 //   GET  /api/cenas-usuario                    lista (nome, descrição, campos, 3D, se tem miniatura/teste) + qual está sendo testada
 //   GET  /api/cenas-usuario/<id>/previa        miniatura (cenas\<id>\previa.jpg)
 //   GET  /api/cenas-usuario/<id>/teste         vídeo de teste (cenas\<id>\teste\video_editado.mp4)

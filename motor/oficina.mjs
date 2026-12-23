@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — OFICINA: o que só dá para fazer com o programa FECHADO (atualizar, voltar de versão, consertar)
+// Rowaize Editor — OFICINA: o que só dá para fazer com o programa FECHADO (atualizar, voltar de versão, consertar)
 //   node motor\oficina.mjs --fazer atualizar|voltar|consertar [--esperar PID] [--janela]
 //   node motor\oficina.mjs --se-precisar --janela     (o "Abrir VolktraEditor.bat" roda antes de abrir: sai com 0 se não há nada a
 //                                                       fazer; com 10 se fez alguma coisa e já abriu o programa)
@@ -22,11 +22,11 @@ const dorme = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const vivo = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
 const TRABALHOS = {
-  atualizar: { titulo: 'Atualizando o VolktraEditor', args: ['motor/atualizar.mjs', '--aplicar'],
+  atualizar: { titulo: 'Atualizando o Rowaize Editor', args: ['motor/atualizar.mjs', '--aplicar'],
     etapas: [['fechar', 'Fechando o programa'], ['arquivos', 'Trocando os arquivos'], ['bibliotecas', 'Instalando as bibliotecas'], ['conferir', 'Conferindo a instalação'], ['abrir', 'Abrindo de novo']] },
   voltar: { titulo: 'Voltando para a versão anterior', args: ['motor/atualizar.mjs', '--voltar'],
     etapas: [['fechar', 'Fechando o programa'], ['arquivos', 'Devolvendo os arquivos'], ['bibliotecas', 'Instalando as bibliotecas'], ['conferir', 'Conferindo a instalação'], ['abrir', 'Abrindo de novo']] },
-  consertar: { titulo: 'Consertando o VolktraEditor', args: ['motor/consertar.mjs'],
+  consertar: { titulo: 'Consertando o Rowaize Editor', args: ['motor/consertar.mjs'],
     etapas: [['fechar', 'Fechando o programa'], ['bibliotecas', 'Reinstalando as bibliotecas'], ['conferir', 'Conferindo a instalação'], ['abrir', 'Abrindo de novo']] },
 };
 
@@ -55,7 +55,7 @@ function irPara(id) {
 
 // ------------------------------------------------------------------ a tela enquanto o programa está fechado
 let vistoEm = 0; // última vez que uma janela perguntou o andamento
-const PAGINA = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>VolktraEditor</title><link rel="stylesheet" href="/programa.css">
+const PAGINA = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rowaize Editor</title><link rel="stylesheet" href="/programa.css">
 <style>body{margin:0;background:#050605;color:#e8ece8;font-family:"Exo 2",system-ui,sans-serif}</style></head><body>
 <div class="of-cobertura" id="of-cobertura"></div><script src="/oficina.js"></script><script>OFICINA.acompanhar()</script></body></html>`;
 const ESTATICOS = { '/programa.css': 'text/css; charset=utf-8', '/oficina.js': 'text/javascript; charset=utf-8' };
@@ -103,8 +103,8 @@ const pid = Number(valor('esperar'));
 if (pid) for (let i = 0; i < 120 && vivo(pid); i++) await dorme(250);
 let ouvindo = false;
 for (let i = 0; i < 40 && !(ouvindo = await escutar()); i++) await dorme(500);
-if (!ouvindo) { // outro VolktraEditor continua aberto: mexer nos arquivos agora estragaria o que ele está usando
-  console.log('\n O VolktraEditor já está aberto. Feche a janela dele, espere uns 30 segundos e tente de novo.\n');
+if (!ouvindo) { // outro Rowaize Editor continua aberto: mexer nos arquivos agora estragaria o que ele está usando
+  console.log('\n O Rowaize Editor já está aberto. Feche a janela dele, espere uns 30 segundos e tente de novo.\n');
   registrar('A porta continua ocupada: nada foi feito.');
   process.exit(1);
 }

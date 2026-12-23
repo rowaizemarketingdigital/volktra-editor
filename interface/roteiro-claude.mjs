@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — GERADOR DE ROTEIROS (menu "Roteiro")
+// Rowaize Editor — GERADOR DE ROTEIROS (menu "Roteiro")
 // O usuário dá a ideia, o Claude Code dele devolve o texto do roteiro para copiar e colar.
 // O roteiro NÃO é guardado (só os PERFIS de canal, em perfis.mjs): roda numa pasta temporária, sem ferramentas (--tools ""), sem salvar a sessão
 // (--no-session-persistence) e o texto só volta para a tela.

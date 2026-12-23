@@ -1,4 +1,4 @@
-// VolktraEditor — miniatura dos cartões de "Meus vídeos": um quadro do vídeo pronto (ou do original), em JPG pequeno.
+// Rowaize Editor — miniatura dos cartões de "Meus vídeos": um quadro do vídeo pronto (ou do original), em JPG pequeno.
 // Guardada em %APPDATA%\VolktraEditor\miniaturas (fora da pasta do vídeo: não suja o projeto) e refeita só quando a fonte muda.
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';

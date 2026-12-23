@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — rotas dos VÍDEOS ANIMADOS já prontos:
+// Rowaize Editor — rotas dos VÍDEOS ANIMADOS já prontos:
 //   · menu "Gerar cortes de vídeos horizontais animados": lista os animados deitados, cria o projeto de cortes em pé
 //     (pedido.json tipo "cortes" + "animado") e mostra uma prévia do quadro em pé (motor\cortes-animado.mjs, motor\animado.mjs)
 //   · menu Thumbnail → "📸 Foto do motor": um quadro limpo desenhado de novo pelo motor (sem legenda/textos, expressão escolhida)

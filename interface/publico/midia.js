@@ -1,10 +1,10 @@
-// VolktraEditor — BANCO DE MÍDIA LIVRE (interface\midia.mjs + motor\midia.mjs)
+// Rowaize Editor — BANCO DE MÍDIA LIVRE (interface\midia.mjs + motor\midia.mjs)
 // Tela do menu (buscar, escolher o vídeo e baixar para materiais\, chaves do Pexels/Pixabay) e a janela BM.escolher()
 // que o Editor de cenas abre para trocar a imagem/vídeo de uma cena.
 const BM = (() => {
   let bancos = [], janela = null; // janela = { projeto, aoEscolher } quando aberta pelo Editor de cenas
   // servidor aberto antes de uma atualização não conhece as rotas novas e responde texto ('não encontrado'): avisa em vez de 'Unexpected token'
-  async function lerJson(r) { const t = await r.text(); try { return JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o VolktraEditor (todas as janelas), espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); } }
+  async function lerJson(r) { const t = await r.text(); try { return JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o Rowaize Editor (todas as janelas), espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); } }
   const NOMES = { pexels: 'Pexels', pixabay: 'Pixabay', openverse: 'Openverse', wikimedia: 'Wikimedia' };
 
   async function carregarBancos() { try { bancos = await lerJson(await fetch('/api/midia/bancos')); } catch (e) { bancos = []; const c = document.querySelector('#bm-chaves'); if (c) c.innerHTML = '<div class="aviso">' + esc(e.message) + '</div>'; } return bancos; }

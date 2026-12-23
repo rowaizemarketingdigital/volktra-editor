@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — ASSISTENTES DE IA (qual IA faz o trabalho: Claude Code, Codex, Antigravity ou Gemini CLI)
+// Rowaize Editor — ASSISTENTES DE IA (qual IA faz o trabalho: Claude Code, Codex, Antigravity ou Gemini CLI)
 // O usuário escolhe a IA, o modelo e o esforço na tela (POST /api/claude/escolha) ou no instalador (motor\instalar.mjs --ia X).
 // A escolha fica em projetos\claude-escolha.json (a atualização não mexe em projetos\) e vale para TUDO que o app pede à IA:
 // Editar agora, ajustes, cortes (inclusive as rodadas automáticas da live), estilos, roteiro, YouTube, mesclar atualização.
@@ -153,7 +153,7 @@ const FERRAMENTAS_CLAUDE = ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill',
 
 // Outras IAs não leem o CLAUDE.md nem têm a ferramenta "Skill": o pedido começa explicando onde estão as regras
 const PREAMBULO_OUTRAS = (nome) => [
-  `Você é o ${nome}, trabalhando no VolktraEditor. As regras do projeto estão no arquivo CLAUDE.md da pasta principal (escrito para o Claude Code,`,
+  `Você é o ${nome}, trabalhando no Rowaize Editor. As regras do projeto estão no arquivo CLAUDE.md da pasta principal (escrito para o Claude Code,`,
   'mas vale igual para você): LEIA O CLAUDE.md INTEIRO ANTES DE TUDO e siga. Onde ele ou as skills dizem "o Claude", entenda "você".',
   'SKILLS: não existe ferramenta "Skill" para você. "Use a skill X" = leia .claude\\skills\\X\\SKILL.md (e o referencia.md da mesma pasta quando ela mandar).',
   'Arquivos de área citados no CLAUDE.md (.claude\\docs\\*.md, premium\\docs\\kit.md): leia quando for mexer naquela área.',
@@ -211,7 +211,7 @@ const ADAPTADORES = {
   },
 
   // Codex CLI (OpenAI): codex exec --json, pedido pela entrada ("-"). Agente = sandbox workspace-write (só escreve na pasta do
-  // VolktraEditor) com rede liberada para o motor (o navegador do render fala com 127.0.0.1). Lê AGENTS.md, não o CLAUDE.md.
+  // Rowaize Editor) com rede liberada para o motor (o navegador do render fala com 127.0.0.1). Lê AGENTS.md, não o CLAUDE.md.
   codex: {
     nome: 'Codex', curto: 'Codex', empresa: 'OpenAI', comando: 'codex', versao: [['--version']],
     conta: 'conta ChatGPT (Plus, Pro, Business...) ou chave da API da OpenAI',
@@ -421,9 +421,9 @@ export function traduzirErroIA(ia, txt) {
 
 // ---------------------------------------------------------------- USO: tokens gastos e quanto sobra da conta (mostrador do menu lateral)
 // projetos\uso-ia.json = { dias: { 'AAAA-MM-DD': { <ia>: { tokens, tarefas } } }, limites: { <ia>: { janelas, em } } }
-// Quanto sobra da conta, AO VIVO (o mesmo número do app do Claude, contando o que foi gasto fora do VolktraEditor):
+// Quanto sobra da conta, AO VIVO (o mesmo número do app do Claude, contando o que foi gasto fora do Rowaize Editor):
 // Claude = "claude -p /usage" (o Claude Code responde sozinho, sem chamar o modelo: custo 0, 0 tokens) + o rate_limit_event de cada
-// tarefa; Antigravity = agy usage --json. Codex e Gemini CLI não informam (fica só o que o VolktraEditor gastou).
+// tarefa; Antigravity = agy usage --json. Codex e Gemini CLI não informam (fica só o que o Rowaize Editor gastou).
 const ARQ_USO = path.join(RAIZ, 'projetos', 'uso-ia.json');
 const dia = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const lerUso = () => { try { const u = JSON.parse(fs.readFileSync(ARQ_USO, 'utf8')); return { dias: u.dias || {}, limites: u.limites || {} }; } catch { return { dias: {}, limites: {} }; } };
@@ -515,7 +515,7 @@ export function lerUsoClaude(texto) {
   }
   return janelas;
 }
-/** para o mostrador: quanto sobra da conta (se a IA informa) + tokens que o VolktraEditor gastou hoje e nos últimos 7 dias */
+/** para o mostrador: quanto sobra da conta (se a IA informa) + tokens que o Rowaize Editor gastou hoje e nos últimos 7 dias */
 export async function usoIA(ia = escolha().ia) {
   const u = lerUso(), hoje = dia(), semana = new Set(Array.from({ length: 7 }, (_, i) => dia(Date.now() - i * 86_400_000)));
   const somar = (filtro) => Object.entries(u.dias).filter(([d]) => filtro(d)).reduce((a, [, x]) => ({ tokens: a.tokens + (x[ia]?.tokens || 0), tarefas: a.tarefas + (x[ia]?.tarefas || 0) }), { tokens: 0, tarefas: 0 });

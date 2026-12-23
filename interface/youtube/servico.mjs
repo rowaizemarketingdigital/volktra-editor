@@ -61,7 +61,7 @@ export function criarServico({ db, cofre, cota, google, oauth, fluxos, redirectU
   /** volta do Google em /oauth/callback */
   async function concluirLogin({ state, code, erro }) {
     const fluxo = fluxos.tirar(state);
-    if (!fluxo) throw new Error('Este link de login expirou ou já foi usado. Volte ao VolktraEditor e clique em conectar de novo.');
+    if (!fluxo) throw new Error('Este link de login expirou ou já foi usado. Volte ao Rowaize Editor e clique em conectar de novo.');
     if (erro) throw new Error(erro === 'access_denied' ? 'Você cancelou o login (ou não liberou as permissões).' : `O Google recusou o login (${erro}).`);
     if (!code) throw new Error('O Google não mandou o código de login.');
     const c = await lerCred();
@@ -80,7 +80,7 @@ export function criarServico({ db, cofre, cota, google, oauth, fluxos, redirectU
     const id = existente?.id || 'c_' + crypto.randomBytes(5).toString('hex');
     const anterior = id && (await cofre.ler('conexao:' + id));
     const refresh = tok.refresh_token || anterior?.refreshToken;
-    if (!refresh) throw new Error('O Google não devolveu o token de acesso contínuo. Remova o VolktraEditor em myaccount.google.com/permissions e conecte de novo.');
+    if (!refresh) throw new Error('O Google não devolveu o token de acesso contínuo. Remova o Rowaize Editor em myaccount.google.com/permissions e conecte de novo.');
     await cofre.gravar('conexao:' + id, { refreshToken: refresh });
     acessos.set(id, { token: tok.access_token, expira: Date.now() + (Number(tok.expires_in) || 3600) * 1000 });
     const avatar = canal.snippet?.thumbnails?.default?.url || null;

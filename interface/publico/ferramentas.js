@@ -1,4 +1,4 @@
-// VolktraEditor — telas: Cortes para Shorts, Carrossel/post, Thumbnail, Gravar narração (teleprompter)
+// Rowaize Editor — telas: Cortes para Shorts, Carrossel/post, Thumbnail, Gravar narração (teleprompter)
 // e a janela de cortes/slides prontos. Carregado DEPOIS do script principal do index.html: usa as funções dele
 // ($, $$, esc, slug, irPara, enviarPedido, criarLegenda, criarListaVideos, ligarSoltar, ligarOpcoes, previaPasta,
 //  prepararBotao, valorUnico, escolherUnico, FONTES, familiaCss, aoMudarFontes, PROJETOS, V...).
@@ -236,14 +236,14 @@ const CT = (() => {
     } else if (tipoLayout === 'jogo-cam-canto') {
       pinta(ret.jogo, 0, 0, W, H);
       const Wc = 1080 * 0.42, hc = Wc * (ret.cam.h * VH) / (ret.cam.w * VW), x = valorUnico($('#c-canto')) === 'esq' ? 40 : 1080 - Wc - 40;
-      pctx.fillStyle = '#22F23C'; pctx.fillRect(x * k, 270 * k, Wc * k, hc * k);
+      pctx.fillStyle = '#9FBDE4'; pctx.fillRect(x * k, 270 * k, Wc * k, hc * k);
       pinta(ret.cam, (x + 6) * k, (270 + 6) * k, (Wc - 12) * k, (hc - 12) * k);
       legY = legPos === 'meio' ? 980 : legPos === 'cima' ? Math.min(1300, 270 + hc + 120) : 1440;
     } else {
       pinta(tipoLayout === 'cam' ? ret.cam : ret.jogo, 0, 0, W, H);
       legY = legPos === 'meio' ? 960 : legPos === 'cima' ? 330 : 1440;
     }
-    if (emenda !== null) { pctx.fillStyle = '#22F23C'; pctx.fillRect(0, emenda * k - 1.5, W, 3); }
+    if (emenda !== null) { pctx.fillStyle = '#9FBDE4'; pctx.fillRect(0, emenda * k - 1.5, W, 3); }
     // áreas cobertas pelo app + a legenda
     pctx.fillStyle = 'rgba(255,60,60,.18)'; pctx.fillRect(0, 0, W, 250 * k); pctx.fillRect(0, H - 350 * k, W, 350 * k);
     pctx.font = '900 19px "Arial Black", sans-serif'; pctx.textAlign = 'center'; pctx.textBaseline = 'middle'; pctx.lineJoin = 'round';
@@ -1046,7 +1046,7 @@ const TH = (() => {
     if (focoAtivo()) { // mira do ponto de foco (arrastável); não sai na imagem salva
       const p = pos('foco'), x = p.x * w, y = p.y * h, r = Math.min(w, h) * 0.035;
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
-      ctx.lineWidth = 2.5; ctx.strokeStyle = '#22F23C'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#9FBDE4'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.moveTo(x - r * 1.6, y); ctx.lineTo(x + r * 1.6, y); ctx.moveTo(x, y - r * 1.6); ctx.lineTo(x, y + r * 1.6); ctx.stroke();
       caixas.foco = [x - r * 1.6, y - r * 1.6, r * 3.2, r * 3.2];
     }
@@ -1055,10 +1055,10 @@ const TH = (() => {
     for (const c of sel) {
       if (!c) continue;
       ctx.setLineDash([14, 10]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeRect(c[0], c[1], c[2], c[3]);
-      ctx.lineDashOffset = 12; ctx.strokeStyle = '#22F23C'; ctx.strokeRect(c[0], c[1], c[2], c[3]); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      ctx.lineDashOffset = 12; ctx.strokeStyle = '#9FBDE4'; ctx.strokeRect(c[0], c[1], c[2], c[3]); ctx.setLineDash([]); ctx.lineDashOffset = 0;
     }
     const a = alcaBorrao();
-    if (a) { ctx.fillStyle = '#22F23C'; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.rect(...a); ctx.fill(); ctx.stroke(); }
+    if (a) { ctx.fillStyle = '#9FBDE4'; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.rect(...a); ctx.fill(); ctx.stroke(); }
     if (st.fmt === '16x9') {
       ctx.fillStyle = 'rgba(0,0,0,.8)'; ctx.beginPath(); ctx.roundRect(w - 118, h - 56, 104, 42, 8); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.font = '600 26px Segoe UI'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('12:34', w - 66, h - 35);
@@ -1814,7 +1814,7 @@ const RV = (() => {
       max.forEach((v, j) => { const h = v / m * H * 0.45; g.fillRect(x(j * bl), H - h, Math.max(1, x(bl) - k), h); });
     }
     lista().forEach((c, i) => {
-      g.fillStyle = i === sel ? 'rgba(255,214,10,.85)' : c.descartado ? 'rgba(140,140,140,.45)' : 'rgba(34,242,60,.6)';
+      g.fillStyle = i === sel ? 'rgba(255,214,10,.85)' : c.descartado ? 'rgba(140,140,140,.45)' : 'rgba(159, 189, 228,.6)';
       for (const [j, q] of (c.trechos || [c]).entries()) {
         g.fillRect(x(q.inicio), 4 * k, Math.max(2 * k, x(q.fim) - x(q.inicio)), 16 * k);
         if (i === sel && c.trechos && j === selT) { g.strokeStyle = '#fff'; g.lineWidth = 2 * k; g.strokeRect(x(q.inicio), 4 * k, Math.max(2 * k, x(q.fim) - x(q.inicio)), 16 * k); }
@@ -2188,7 +2188,7 @@ const AT = (() => {
 
   function desenhar() {
     if (!d) return;
-    $('#at-instalada').textContent = 'VolktraEditor ' + d.instalada;
+    $('#at-instalada').textContent = 'Rowaize Editor ' + d.instalada;
     const on = d.online, prep = d.preparada, bx = d.baixando;
     const nova = prep || (on?.disponivel ? on : null);
     marcarMenu(!!nova);
@@ -2218,7 +2218,7 @@ const AT = (() => {
       mostra('#at-voltar', !!d.voltar);
       if (d.voltar) $('#at-voltar').textContent = `↩ Voltar para a versão ${d.voltar.para === d.instalada ? 'anterior' : d.voltar.para}`;
       $('#at-ultima-txt').innerHTML = `<p>${u.voltou ? 'Voltou: ' : ''}${esc(u.de)} → <b>${esc(u.rotulo || u.para)}</b> em ${dia(u.em)}.</p>`
-        + (u.dependencias === false ? '<div class="aviso">⚠ As bibliotecas novas não foram instaladas. Clique em "Consertar o VolktraEditor".</div>' : '');
+        + (u.dependencias === false ? '<div class="aviso">⚠ As bibliotecas novas não foram instaladas. Clique em "Consertar o Rowaize Editor".</div>' : '');
       const m = d.mescla;
       mostra('#at-mescla', !!m);
       if (m) {
@@ -2268,17 +2268,17 @@ const AT = (() => {
     try { const { desde } = await (await fetch('/api/oficina')).json(); await chamar(url, confirmado); OFICINA.acompanhar(desde, titulo); }
     catch (e) { msg(e.message, 'erro'); }
   }
-  const aplicar = () => fechar('/api/atualizacao/aplicar', 'Atualizando o VolktraEditor');
+  const aplicar = () => fechar('/api/atualizacao/aplicar', 'Atualizando o Rowaize Editor');
   // um clique só: baixa, aplica e abre de novo
   $('#at-aplicar').onclick = async () => {
-    if (!await confirmar('Atualizar agora?\n\nO VolktraEditor baixa a versão nova, fecha, instala e abre de novo sozinho. Seus vídeos e projetos não são mexidos.')) return;
+    if (!await confirmar('Atualizar agora?\n\nO Rowaize Editor baixa a versão nova, fecha, instala e abre de novo sozinho. Seus vídeos e projetos não são mexidos.')) return;
     msg('');
     if (d?.preparada) return aplicar();
     direto = true;
     try { d = await chamar('/api/atualizacao/baixar', { method: 'POST' }); desenhar(); } catch (e) { direto = false; msg(e.message, 'erro'); }
   };
   $('#at-voltar').onclick = async () => {
-    if (await confirmar('Voltar para a versão anterior?\n\nO VolktraEditor fecha, devolve os arquivos de antes da última atualização e abre de novo. Seus vídeos e projetos não são mexidos.')) fechar('/api/atualizacao/voltar', 'Voltando para a versão anterior');
+    if (await confirmar('Voltar para a versão anterior?\n\nO Rowaize Editor fecha, devolve os arquivos de antes da última atualização e abre de novo. Seus vídeos e projetos não são mexidos.')) fechar('/api/atualizacao/voltar', 'Voltando para a versão anterior');
   };
   $('#at-mesclar').onclick = async () => {
     try { d = await chamar('/api/atualizacao/mesclar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ modelo: typeof MODELO !== 'undefined' ? MODELO : '' }) }); desenhar(); }

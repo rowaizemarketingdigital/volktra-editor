@@ -1,4 +1,4 @@
-// VolktraEditor — avisos do programa no lugar das caixas do navegador (alert/confirm/prompt). Carregado antes de todas as telas.
+// Rowaize Editor — avisos do programa no lugar das caixas do navegador (alert/confirm/prompt). Carregado antes de todas as telas.
 //   await avisar('texto')                     só avisa
 //   await confirmar('Pergunta?\n\ndetalhes')  true/false · opções: { ok: 'Apagar', cancelar: 'Cancelar', perigo: true }
 //   await perguntar('texto', valor)           texto digitado, ou null se cancelou

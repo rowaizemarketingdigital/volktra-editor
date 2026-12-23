@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — CONFERE A INSTALAÇÃO (roda no "Instalar VolktraEditor.bat", no "Consertar" e depois de atualizar)
+// Rowaize Editor — CONFERE A INSTALAÇÃO (roda no "Instalar VolktraEditor.bat", no "Consertar" e depois de atualizar)
 // Também serve para diagnosticar: node motor\instalar.mjs
 //   --sem-modelos   não baixa os modelos do Whisper (1ª instalação: as boas-vindas do programa baixam com barra de progresso)
 // Confere: Node, bibliotecas, ffmpeg, placa de vídeo (codificador), navegador, fontes do Windows,
@@ -26,7 +26,7 @@ if (maior >= 20) ok(`Node ${process.versions.node}`); else falha(`Node ${process
 // área YouTube: banco local no SQLite que vem dentro do Node (node:sqlite, Node 22.13+)
 try { await import('node:sqlite'); ok('SQLite do Node (área YouTube)'); }
 catch { aviso(`A área YouTube precisa do Node 22.13 ou mais novo (este é o ${process.versions.node}). O resto funciona. Para atualizar: winget upgrade OpenJS.NodeJS.LTS`); }
-if (process.platform !== 'win32') aviso('O VolktraEditor foi feito para Windows 10/11. Em outro sistema algumas partes podem não funcionar.');
+if (process.platform !== 'win32') aviso('O Rowaize Editor foi feito para Windows 10/11. Em outro sistema algumas partes podem não funcionar.');
 
 // ------------------------------------------------------------------ 2. ffmpeg + codificador da placa de vídeo
 etapa('2. ffmpeg e placa de vídeo');
@@ -55,7 +55,7 @@ etapa('3. Navegador (para o vídeo tutorial)');
   else aviso('Não achei o Edge nem o Chrome. O formato "vídeo tutorial" precisa de um deles (o Edge já vem no Windows).');
   // three.js (elementos 3D do vídeo animado)
   if (fs.existsSync(path.join(RAIZ, 'node_modules', 'three', 'build', 'three.module.js'))) ok('three.js (elementos 3D)');
-  else aviso('Falta o three.js: os vídeos animados com 3D não vão funcionar. No programa: Saúde do programa › Consertar o VolktraEditor.');
+  else aviso('Falta o three.js: os vídeos animados com 3D não vão funcionar. No programa: Saúde do programa › Consertar o Rowaize Editor.');
 }
 
 // ------------------------------------------------------------------ 4. fontes do Windows (não vêm no pacote: são da Microsoft)
@@ -142,9 +142,9 @@ try {
   const { garantirIcone, criarAtalho, acharNavegador } = await import('../interface/janela.mjs');
   const icone = garantirIcone({ RAIZ, ffmpeg: ffmpeg() });
   const lnk = criarAtalho({ RAIZ, ico: icone?.ico });
-  if (lnk) ok('Atalho "VolktraEditor" criado na Área de Trabalho (abre em janela própria, como programa)');
+  if (lnk) ok('Atalho "Rowaize Editor" criado na Área de Trabalho (abre em janela própria, como programa)');
   else aviso('Não consegui criar o atalho na Área de Trabalho. Use o "Abrir VolktraEditor.bat".');
-  if (!acharNavegador()) aviso('Edge/Chrome não encontrado: o VolktraEditor vai abrir no navegador padrão, numa aba.');
+  if (!acharNavegador()) aviso('Edge/Chrome não encontrado: o Rowaize Editor vai abrir no navegador padrão, numa aba.');
 } catch (e) { aviso('Atalho: ' + e.message); }
 
 // ------------------------------------------------------------------ resumo
@@ -152,7 +152,7 @@ console.log('\n' + '='.repeat(60));
 if (erros.length) {
   console.log(`  Faltou ${erros.length} coisa(s) obrigatória(s):`);
   erros.forEach((e) => console.log('   - ' + e));
-} else console.log('  Tudo certo! O VolktraEditor está pronto para usar.');
+} else console.log('  Tudo certo! O Rowaize Editor está pronto para usar.');
 if (avisos.length) { console.log('  Avisos:'); avisos.forEach((a) => console.log('   - ' + a)); }
 console.log('='.repeat(60));
 fs.writeFileSync(path.join(RAIZ, 'motor', 'instalacao.json'), JSON.stringify({

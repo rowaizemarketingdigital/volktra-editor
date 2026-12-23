@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — ESTILOS DE VÍDEO (menus "Importar biblioteca" e "Estilos de vídeo")
+// Rowaize Editor — ESTILOS DE VÍDEO (menus "Importar biblioteca" e "Estilos de vídeo")
 // Um estilo é um MOLDE: todo vídeo animado pedido com ele sai daquele jeito. Por isso dá para:
 //   - criar um estilo novo a partir de vídeo(s) de exemplo (Importar biblioteca / "Clonar estilo" da área YouTube);
 //   - pedir AJUSTE em qualquer estilo, inclusive nos que vêm com o programa (Estilos de vídeo → Pedir ajuste);
@@ -22,7 +22,7 @@ export function promptEstilo(id, ajuste, temSaida, info = {}) {
   const modelo = estiloId ? modeloDoEstilo(estiloId) : 'exemplos\\animado-<id>';
   const nome = est?.nome || pedido.titulo || estiloId || id;
   const base = [
-    'Você está rodando SOZINHO, chamado pela tela de estilos de vídeo da interface do VolktraEditor.',
+    'Você está rodando SOZINHO, chamado pela tela de estilos de vídeo da interface do Rowaize Editor.',
     'Não há ninguém para responder perguntas: nunca pergunte nada, decida da melhor forma e anote as dúvidas.',
     'Antes de cada etapa, escreva UMA frase curta dizendo o que vai fazer. A descrição de cada comando também em português, curta.',
     'Para comandos, use só "node" (os scripts do motor, ou node -e para pequenas tarefas como copiar um arquivo ou converter um .bat para CRLF).',

@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — CÓPIA DE ANTES dos editores da tela (linha do tempo e cenas)
+// Rowaize Editor — CÓPIA DE ANTES dos editores da tela (linha do tempo e cenas)
 // "Aplicar e gerar" muda o edicao.json (e o vídeo sem pausas) antes de o vídeo novo existir. Se a geração falhar, for cancelada
 // ou o programa fechar no meio, tudo volta ao que era: o edicao.json sempre combina com o vídeo pronto.
 //   guardar(P, arquivos)  copia para trabalho\reserva-editor\ (arquivo que não existe fica anotado: some de novo na volta)
@@ -50,7 +50,7 @@ export function voltarPendentes(PROJETOS, log = () => {}) {
   for (const n of pastas) {
     const P = path.join(PROJETOS, n), R = pastaDe(P);
     if (!fs.existsSync(R)) continue;
-    try { // outro VolktraEditor aberto está gerando esse vídeo agora: não mexe
+    try { // outro Rowaize Editor aberto está gerando esse vídeo agora: não mexe
       const { pid } = JSON.parse(fs.readFileSync(path.join(R, 'lista.json'), 'utf8'));
       if (pid && pid !== process.pid) { process.kill(pid, 0); continue; }
     } catch {}

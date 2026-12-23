@@ -1,4 +1,4 @@
-// VolktraEditor — AVISO DO WINDOWS quando uma tarefa demorada termina (vídeo pronto ou parou com erro).
+// Rowaize Editor — AVISO DO WINDOWS quando uma tarefa demorada termina (vídeo pronto ou parou com erro).
 // Sai como notificação do próprio Windows, com o nome e o ícone do programa, mesmo com a janela minimizada ou fechada.
 // Não aparece se o usuário está com a janela do programa na frente (a tela já mostra) nem se ele desligou a opção
 // (janela "Acompanhar" → "Avisar no Windows"; guardada em %APPDATA%\VolktraEditor\avisos.json). VOLKTRA_SEM_AVISOS=1 desliga (testes).
@@ -18,7 +18,7 @@ export function ligarAvisos(sim) { fs.mkdirSync(PASTA_APP, { recursive: true });
 const PS = `$ErrorActionPreference='Stop'
 $k='HKCU:\\Software\\Classes\\AppUserModelId\\VolktraEditor'
 if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }
-Set-ItemProperty -Path $k -Name DisplayName -Value 'VolktraEditor'
+Set-ItemProperty -Path $k -Name DisplayName -Value 'Rowaize Editor'
 if ($env:VE_ICONE) { Set-ItemProperty -Path $k -Name IconUri -Value $env:VE_ICONE }
 [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType=WindowsRuntime] | Out-Null
 $x=[Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)

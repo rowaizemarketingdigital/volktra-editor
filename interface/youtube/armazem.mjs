@@ -8,7 +8,7 @@ import path from 'node:path';
 
 export function pastaDados() {
   const p = process.env.VOLKTRA_YT_DADOS
-    || path.join(process.env.APPDATA || path.join(os.homedir(), '.config'), 'VolktraEditor', 'youtube');
+    || path.join(process.env.APPDATA || path.join(os.homedir(), '.config'), 'Rowaize Editor', 'youtube');
   fs.mkdirSync(p, { recursive: true });
   return p;
 }

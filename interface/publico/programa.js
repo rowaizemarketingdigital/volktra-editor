@@ -1,4 +1,4 @@
-// VolktraEditor — telas "Assistentes de IA" (/api/ias*), "Saúde do programa" (/api/saude*) e as boas-vindas da primeira abertura.
+// Rowaize Editor — telas "Assistentes de IA" (/api/ias*), "Saúde do programa" (/api/saude*) e as boas-vindas da primeira abertura.
 // Usa $, $$, esc, irPara, montarModelos (index.html) e OFICINA (oficina.js).
 const PROG = (() => {
   const SES = document.querySelector('meta[name="volktra-sessao"]')?.content || '';
@@ -36,7 +36,7 @@ const CI = (() => {
     const pedeChave = x.porChave && x.instalado && x.conectado !== true && !rodando;
     return `<div class="ci-topo"><b>${esc(x.nome)}</b><small>${esc(x.empresa)}${x.versao ? ` · ${esc(x.versao)}` : ''}</small></div>`
       + `<div class="ci-situacao ${cls}">${sit}${x.escolhida ? ' · em uso' : ''}</div>`
-      + `<p class="ci-plano">${esc(x.plano)}${x.emTeste ? ' No VolktraEditor, ainda está em teste.' : ''}</p>`
+      + `<p class="ci-plano">${esc(x.plano)}${x.emTeste ? ' No Rowaize Editor, ainda está em teste.' : ''}</p>`
       + (t ? `<div class="ci-tarefa ${t.estado}">${esc(t.texto)}<span class="ci-linha">${esc(t.linha || '')}</span></div>` : '')
       + (rodando && t.url ? `<div class="ci-links">${l('abrir', 'Abrir a página de login de novo')}</div>` : '')
       + (rodando && t.pedeCodigo ? '<div class="ci-codigo"><input class="campo" data-campo="codigo" autocomplete="off" placeholder="Se a página mostrar um código, cole aqui"><button class="botao" data-acao="codigo">Enviar</button></div>' : '')
@@ -78,7 +78,7 @@ const CI = (() => {
     if (acao === 'abrir') return PROG.abrirLink(x.tarefa.url);
     if (acao === 'criar-chave') return PROG.abrirLink('https://aistudio.google.com/apikey');
     if (acao === 'usar') { await PROG.chamar('/api/claude/escolha', { ia: id }); INFO_CLAUDE = null; await montarModelos(); return carregar(); }
-    if (acao === 'sair' && !await confirmar(x.porChave ? 'Apagar a chave guardada?' : `Sair da conta no ${x.nome}?\n\nVale para este computador inteiro, não só para o VolktraEditor.`)) return;
+    if (acao === 'sair' && !await confirmar(x.porChave ? 'Apagar a chave guardada?' : `Sair da conta no ${x.nome}?\n\nVale para este computador inteiro, não só para o Rowaize Editor.`)) return;
     if (acao === 'trocar') {
       if (!await confirmar(`Trocar a conta do ${x.nome}?\n\nVocê sai da conta atual (neste computador inteiro) e a página de login abre para entrar com outra.`)) return;
       dados = await PROG.chamar('/api/ias/sair', { ...corpo, confirmado: true }); desenhar();
@@ -130,8 +130,8 @@ const SD = (() => {
   let d = null, timer = null;
   const SINAL = { ok: '✅', aviso: '⚠️', erro: '❌' };
   async function consertar() {
-    if (!await confirmar('Consertar o VolktraEditor?\n\nO programa fecha, reinstala as bibliotecas, confere tudo e abre de novo sozinho. Precisa de internet e leva alguns minutos. Seus vídeos, projetos e contas não são mexidos.')) return;
-    try { const r = await PROG.chamar('/api/saude/consertar', { confirmado: true }); OFICINA.acompanhar(r.desde, 'Consertando o VolktraEditor'); }
+    if (!await confirmar('Consertar o Rowaize Editor?\n\nO programa fecha, reinstala as bibliotecas, confere tudo e abre de novo sozinho. Precisa de internet e leva alguns minutos. Seus vídeos, projetos e contas não são mexidos.')) return;
+    try { const r = await PROG.chamar('/api/saude/consertar', { confirmado: true }); OFICINA.acompanhar(r.desde, 'Consertando o Rowaize Editor'); }
     catch (e) { avisar(e.message); }
   }
   const linha = (i) => {
@@ -203,7 +203,7 @@ const BV = (() => {
   function mostrar() {
     clearTimeout(timer); CI.parar(); caixa.classList.remove('escondido');
     if (passo === 1) {
-      moldura('Bem-vindo ao <em>VolktraEditor</em>', 'A IA é quem monta a edição dos seus vídeos. Escolha uma, instale e entre na sua conta. Uma já basta.',
+      moldura('Bem-vindo ao <em>Rowaize Editor</em>', 'A IA é quem monta a edição dos seus vídeos. Escolha uma, instale e entre na sua conta. Uma já basta.',
         '<div class="ci-grade" id="bv-ias">Procurando as IAs deste computador…</div>', '<button class="ci-link" data-ir="fim">Pular e configurar depois</button><button class="botao" data-ir="2" id="bv-seguir">Continuar sem IA</button>');
       CI.mostrar($('#bv-ias'), (dd) => {
         // a pronta vira a escolhida sozinha, se a atual não estiver

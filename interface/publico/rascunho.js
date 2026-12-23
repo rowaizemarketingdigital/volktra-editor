@@ -1,4 +1,4 @@
-// VolktraEditor — RASCUNHO dos formulários: o que o usuário já preencheu volta sozinho se o programa fechar antes de enviar.
+// Rowaize Editor — RASCUNHO dos formulários: o que o usuário já preencheu volta sozinho se o programa fechar antes de enviar.
 // Guardado neste computador (localStorage "volktra-rascunho-<tela>") enquanto ele preenche; apagado quando o pedido é enviado ou o
 // formulário é limpo. Arquivo anexado não dá para guardar: o aviso no topo lista os nomes para anexar de novo.
 // Formulário novo: pôr a tela em TELAS. Estado que não está em campo/chip com id: gancho lerRascunho()/porRascunho(x) no módulo dela.

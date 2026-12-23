@@ -81,11 +81,11 @@ function abrirNavegador(url) {
   else execFile(process.platform === 'darwin' ? 'open' : 'xdg-open', [url]);
 }
 
-const paginaRetorno = (ok, titulo, texto) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>VolktraEditor · YouTube</title>
+const paginaRetorno = (ok, titulo, texto) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rowaize Editor · YouTube</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050605;color:#f4f5f4;font-family:"Segoe UI",system-ui,sans-serif}
 .c{max-width:460px;padding:36px;border:1px solid #1d231e;border-radius:16px;background:#0c0e0c;text-align:center}
 .i{font-size:44px;color:${ok ? '#22F23C' : '#ff4d4d'}}h1{font-size:22px;margin:10px 0}p{color:#9aa39b;line-height:1.5}</style></head>
-<body><div class="c"><div class="i">${ok ? '✔' : '✖'}</div><h1>${titulo}</h1><p>${texto}</p><p>Pode fechar esta aba e voltar ao VolktraEditor.</p></div>
+<body><div class="c"><div class="i">${ok ? '✔' : '✖'}</div><h1>${titulo}</h1><p>${texto}</p><p>Pode fechar esta aba e voltar ao Rowaize Editor.</p></div>
 ${ok ? '<script>setTimeout(()=>window.close(),2500)</script>' : ''}</body></html>`;
 const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -152,13 +152,13 @@ export async function criarModuloYouTube({ porta, lerCorpo, json, log = console.
       if (!ctx) return res.end(paginaRetorno(false, 'Área YouTube desligada', escHtml(erroInicio))), true;
       try {
         const c = await ctx.servico.concluirLogin({ state: url.searchParams.get('state'), code: url.searchParams.get('code'), erro: url.searchParams.get('error') });
-        res.end(paginaRetorno(true, 'Canal conectado!', `<b>${escHtml(c.titulo)}</b> já aparece no VolktraEditor.`));
+        res.end(paginaRetorno(true, 'Canal conectado!', `<b>${escHtml(c.titulo)}</b> já aparece no Rowaize Editor.`));
       } catch (e) { res.end(paginaRetorno(false, 'Não deu para conectar', escHtml(e.message))); }
       return true;
     }
 
     if (!rota.startsWith('/api/youtube/')) return false;
-    if (!hostLocal(req, porta) || !sessaoOk(req)) { json(res, 403, { erro: 'Acesso negado (sessão local inválida). Recarregue a página do VolktraEditor.' }); return true; }
+    if (!hostLocal(req, porta) || !sessaoOk(req)) { json(res, 403, { erro: 'Acesso negado (sessão local inválida). Recarregue a página do Rowaize Editor.' }); return true; }
     if (!ctx) { json(res, 503, { erro: erroInicio }); return true; }
     const { servico, cota } = ctx;
     const corpo = async () => JSON.parse((await lerCorpo(req, 100_000)) || '{}');

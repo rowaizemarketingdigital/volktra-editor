@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — EDITOR DE CENAS (linha do tempo do VÍDEO ANIMADO, sem o Claude)
+// Rowaize Editor — EDITOR DE CENAS (linha do tempo do VÍDEO ANIMADO, sem o Claude)
 // O vídeo animado é uma lista de cenas no edicao.json. Esta tela mostra as cenas numa linha do tempo e deixa mudar textos,
 // duração, transição e a ordem, apagar/dividir/duplicar, e ver como fica ANTES de gerar (um quadro ou 10 s). "Aplicar e gerar"
 // grava no edicao.json e roda o animado.mjs, que só desenha de novo os pedaços de 5 s cujas cenas mudaram (render incremental).

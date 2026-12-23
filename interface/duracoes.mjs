@@ -1,4 +1,4 @@
-// VolktraEditor — duração dos vídeos com MEMÓRIA: o ffmpeg só mede de novo se o arquivo mudou (tamanho ou data).
+// Rowaize Editor — duração dos vídeos com MEMÓRIA: o ffmpeg só mede de novo se o arquivo mudou (tamanho ou data).
 // Fica em %APPDATA%\VolktraEditor\duracoes.json; apagar é seguro (mede tudo de novo). Usado pelas listas da tela (Cortes).
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';

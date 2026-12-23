@@ -1,4 +1,4 @@
-// VolktraEditor — "Continuar envio" (Meus vídeos): o pedido foi criado, mas algum arquivo não chegou (programa fechado, disco cheio…).
+// Rowaize Editor — "Continuar envio" (Meus vídeos): o pedido foi criado, mas algum arquivo não chegou (programa fechado, disco cheio…).
 // GET /api/projetos/<id>/envio diz o que falta; o usuário escolhe os arquivos de novo e só o que falta é enviado.
 const EV = (() => {
   const m = $('#m-envio'), corpo = $('#ev-corpo'), btn = $('#ev-enviar'), erro = $('#ev-erro');

@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — REVISÃO VISUAL DOS CORTES (antes de gerar, ou depois para ajustar sem o Claude)
+// Rowaize Editor — REVISÃO VISUAL DOS CORTES (antes de gerar, ou depois para ajustar sem o Claude)
 //   GET  /api/projetos/<id>/revisao          vídeo longo, duração, cortes sugeridos (nota, motivo, gerado/mudou), palavras,
 //                                            volume por segundo e chat por segundo (para a linha do tempo)
 //   PUT  /api/projetos/<id>/revisao          { cortes: [{ n, titulo, inicio, fim, trechos, descartado }], novos: [{ titulo, inicio, fim }] }

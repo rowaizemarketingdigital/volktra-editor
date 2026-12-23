@@ -1,4 +1,4 @@
-// VolktraEditor — EDITOR DE LINHA DO TEMPO NA TELA (interface\editor-tela.mjs no servidor)
+// Rowaize Editor — EDITOR DE LINHA DO TEMPO NA TELA (interface\editor-tela.mjs no servidor)
 // Ajuste pequeno sem o Claude: cortar trechos, mover/editar textos que pulam, trocar/apagar palavra da legenda, mudar o zoom.
 // PRÉVIA NA HORA: o navegador toca o vídeo-fonte e desenha por cima a legenda, os textos e o zoom (aproximação do editar.mjs).
 // "Aplicar e gerar" grava no edicao.json e o servidor roda enxugar.mjs/editar.mjs (sem IA).

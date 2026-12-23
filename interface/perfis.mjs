@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — PERFIS DE CANAL (menu "Perfis de canal"; o menu "Roteiro" usa os mesmos perfis)
+// Rowaize Editor — PERFIS DE CANAL (menu "Perfis de canal"; o menu "Roteiro" usa os mesmos perfis)
 // Um perfil = o PADRÃO de um canal, para o roteiro E para o vídeo:
 //   - roteiro: sobre o canal, regras de escrita, textos-modelo, escolhas padrão (o que o menu Roteiro já fazia);
 //   - vídeo: formato, proporção, estilo, paleta, transição, marca, música e volumes, ritmo, webcam e arquivos fixos,
@@ -347,7 +347,7 @@ export function promptPerfil(id, ajuste, temSaida, { perfil, pedido }) {
   const fixos = (v.arquivos || []).filter((a) => a.papel !== 'referencia');
   const piloto = !!ped.piloto, PV = `projetos\\video-piloto-${id}`;
   const base = [
-    'Você está rodando SOZINHO, chamado pela tela "Perfis de canal" do VolktraEditor.',
+    'Você está rodando SOZINHO, chamado pela tela "Perfis de canal" do Rowaize Editor.',
     'Não há ninguém para responder perguntas: nunca pergunte nada, decida da melhor forma e anote as dúvidas.',
     'Antes de cada etapa, escreva UMA frase curta dizendo o que vai fazer. A descrição de cada comando também em português, curta.',
     'Para comandos, use só "node" (os scripts do motor, ou node -e para pequenas tarefas). Nunca rode node motor\\musica.mjs sem argumentos (ele grava um arquivo na pasta principal).',

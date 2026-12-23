@@ -1,4 +1,4 @@
-// VolktraEditor — tela "Assistentes de IA" (rotas /api/ias*): instalar, atualizar, entrar na conta, sair e testar cada IA sem terminal.
+// Rowaize Editor — tela "Assistentes de IA" (rotas /api/ias*): instalar, atualizar, entrar na conta, sair e testar cada IA sem terminal.
 // Uma tarefa por IA de cada vez; a tela pergunta o andamento em GET /api/ias. Os comandos são fixos (interface\ias.mjs): nada do que
 // vem da tela entra numa linha de comando. O código de login vai pela entrada do programa da IA e nunca é registrado.
 // Login: o programa da IA roda escondido, abre a página oficial no navegador do usuário e recebe a resposta sozinho; aqui só se

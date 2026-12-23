@@ -1,4 +1,4 @@
-// VolktraEditor — tela "Atualizações" (rotas /api/atualizacao/*). O trabalho pesado fica no motor\atualizar.mjs.
+// Rowaize Editor — tela "Atualizações" (rotas /api/atualizacao/*). O trabalho pesado fica no motor\atualizar.mjs.
 //
 // Fluxo: conferir no GitHub (1x por dia sozinho, ou no botão; ver motor\atualizar.mjs) ou escolher o .zip → "preparar" (extrai e confere, nada muda)
 // → "Atualizar agora": o servidor chama a oficina (motor\oficina.mjs --fazer atualizar) e FECHA; ela mostra as etapas na mesma
@@ -22,11 +22,11 @@ export function promptMescla(RAIZ, versao) { // versao = id da pasta (versão ou
     return `- ${w}  (seu: ${pasta}\\seu\\${w}${temOriginal ? ` · original: ${pasta}\\original\\${w}` : ' · sem original'})`;
   });
   return [
-    'Você está rodando SOZINHO, chamado pela tela "Atualizações" do VolktraEditor. Não há ninguém para responder: nunca pergunte nada,',
+    'Você está rodando SOZINHO, chamado pela tela "Atualizações" do Rowaize Editor. Não há ninguém para responder: nunca pergunte nada,',
     'decida da melhor forma e anote as dúvidas. Antes de cada etapa, escreva UMA frase curta em português dizendo o que vai fazer;',
     'a descrição de cada comando também em português, curta. Para comandos use só "node".',
     '',
-    `O VolktraEditor foi atualizado da versão ${p.de} para a ${p.para}. Os arquivos abaixo tinham mudanças feitas NESTE computador`,
+    `O Rowaize Editor foi atualizado da versão ${p.de} para a ${p.para}. Os arquivos abaixo tinham mudanças feitas NESTE computador`,
     '(quase sempre estilos de vídeo criados ou ajustados pelo usuário com o Claude, nos menus "Importar biblioteca" e "Estilos de vídeo").',
     'A versão nova já está no lugar de cada arquivo; a versão deste computador ficou guardada em "seu"; "original" (quando existe) é como',
     'o arquivo veio na versão antiga, sem as mudanças deste computador.',

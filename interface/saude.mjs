@@ -1,4 +1,4 @@
-// VolktraEditor — tela "Saúde do programa" (rotas /api/saude*), o botão "Consertar" e as boas-vindas da primeira abertura.
+// Rowaize Editor — tela "Saúde do programa" (rotas /api/saude*), o botão "Consertar" e as boas-vindas da primeira abertura.
 //   GET  /api/saude                   o que está certo e o que falta (?conferir = mede de novo; senão usa o último resultado)
 //   POST /api/saude/corrigir { id }   conserta uma coisa com o programa aberto: 'fontes', 'modelos', 'atalho'
 //   POST /api/saude/consertar         fecha o programa e conserta tudo (motor\oficina.mjs --fazer consertar)
@@ -109,7 +109,7 @@ export function criarSaude({ RAIZ, PROJETOS, lerCorpo, json, sessaoOk, trabalhoR
     const l = await conferir();
     const fim = (arq, n, filtro) => { try { return fs.readFileSync(arq, 'utf8').split(/\r?\n/).filter((x) => x.trim() && !/DeprecationWarning|trace-deprecation/.test(x) && (!filtro || filtro.test(x))).slice(-n).join('\n') || '(nada)'; } catch { return '(nada)'; } };
     return limparRelatorio([
-      `VolktraEditor ${versaoDe(RAIZ)} · ${os.type()} ${os.release()} · Node ${process.versions.node} · ${Math.round(os.totalmem() / 2 ** 30)} GB de memória`,
+      `Rowaize Editor ${versaoDe(RAIZ)} · ${os.type()} ${os.release()} · Node ${process.versions.node} · ${Math.round(os.totalmem() / 2 ** 30)} GB de memória`,
       '', ...l.map((i) => `${{ ok: '[OK]', aviso: '[AVISO]', erro: '[ERRO]' }[i.estado]} ${i.nome}: ${i.texto}`),
       '', '--- erros do programa', fim(path.join(PASTA_APP, 'servidor.log'), 30, /erro|error|falh|exception|^\s+at |não consegui/i),
       '', '--- última atualização ou conserto', fim(path.join(PASTA_APP, 'oficina.log'), 25),
@@ -143,7 +143,7 @@ export function criarSaude({ RAIZ, PROJETOS, lerCorpo, json, sessaoOk, trabalhoR
       if (rota === '/api/saude/relatorio' && req.method === 'GET') { json(res, 200, { texto: await relatorio() }); return true; }
       if (rota === '/api/saude/corrigir' && req.method === 'POST') {
         const id = String(JSON.parse((await lerCorpo(req, 10_000)) || '{}').id || '');
-        if (!['fontes', 'modelos', 'atalho'].includes(id)) { json(res, 400, { erro: 'Isso só dá para corrigir com o botão "Consertar o VolktraEditor".' }); return true; }
+        if (!['fontes', 'modelos', 'atalho'].includes(id)) { json(res, 400, { erro: 'Isso só dá para corrigir com o botão "Consertar o Rowaize Editor".' }); return true; }
         corrigir(id); json(res, 200, { ok: true }); return true;
       }
       if (rota === '/api/saude/consertar' && req.method === 'POST') {

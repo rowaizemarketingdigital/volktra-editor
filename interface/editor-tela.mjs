@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — EDITOR DE LINHA DO TEMPO NA TELA (ajuste pequeno sem o Claude)
+// Rowaize Editor — EDITOR DE LINHA DO TEMPO NA TELA (ajuste pequeno sem o Claude)
 // Para vídeos editados pelo editar.mjs ("somente vídeo" e "vídeo + narração"). A tela mostra uma PRÉVIA NA HORA (o navegador
 // desenha legenda, textos que pulam e zoom por cima do vídeo-fonte) e só renderiza quando o usuário clica em "Aplicar".
 //   GET  /api/projetos/<id>/editor            estado: fonte, duração, tamanho, legenda (tema resolvido), textos, sons, palavras

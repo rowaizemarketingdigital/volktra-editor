@@ -1,4 +1,4 @@
-// VolktraEditor — EDITOR DE CENAS do vídeo animado (interface\editor-cenas.mjs no servidor)
+// Rowaize Editor — EDITOR DE CENAS do vídeo animado (interface\editor-cenas.mjs no servidor)
 // Linha do tempo das CENAS: mudar textos, duração, transição e ordem; apagar, dividir, duplicar, cena nova.
 // "Ver a cena" desenha um quadro com as mudanças; "Prévia de 10 s" desenha um trecho curto. "Aplicar e gerar" grava no edicao.json
 // e o motor só desenha de novo os pedaços de 5 s que mudaram (faixa "Refazer" mostra quais, e o rodapé o tempo previsto).
@@ -27,7 +27,7 @@ const CE = (() => {
   const novoId = () => 'c' + (++seq);
   const narrado = () => !!E?.narracao;
   // servidor aberto antes de uma atualização não conhece as rotas novas e responde texto ('não encontrado'): avisa em vez de 'Unexpected token'
-  async function lerJson(r) { const t = await r.text(); try { return JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o VolktraEditor (todas as janelas), espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); } }
+  async function lerJson(r) { const t = await r.text(); try { return JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o Rowaize Editor (todas as janelas), espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); } }
 
   // ---------- tempos: os do motor (estimativa) por cena; enquanto não chegam, uma conta aproximada ----------
   function tempos() {

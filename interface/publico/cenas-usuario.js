@@ -1,8 +1,8 @@
-// VolktraEditor — tela "Cenas" (biblioteca de cenas criadas pelo Claude a pedido do usuário; servidor: interface\cenas-usuario.mjs)
+// Rowaize Editor — tela "Cenas" (biblioteca de cenas criadas pelo Claude a pedido do usuário; servidor: interface\cenas-usuario.mjs)
 // Carregado depois do script principal do index.html: usa $, $$, esc.
 const CU = (() => {
   let timer = null;
-  async function lerJson(r) { const t = await r.text(); try { return JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o VolktraEditor (todas as janelas), espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); } }
+  async function lerJson(r) { const t = await r.text(); try { return JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o Rowaize Editor (todas as janelas), espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); } }
   const quando = (iso) => { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch { return ''; } };
 
   function cartao(c, testando) {

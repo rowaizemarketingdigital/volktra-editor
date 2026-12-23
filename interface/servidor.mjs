@@ -1,4 +1,4 @@
-// VolktraEditor — servidor da interface gráfica (sem dependências, só Node).
+// Rowaize Editor — servidor da interface gráfica (sem dependências, só Node).
 // Uso: node interface\servidor.mjs   → abre em http://localhost:4600
 import http from 'node:http';
 import fs from 'node:fs';
@@ -44,7 +44,7 @@ import { voltarPendentes } from './reserva.mjs';
 import { receberArquivo, nomesDoPedido, nomeLivre, chegou, faltam, anotar, subDoTipo } from './envio.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const RAIZ = path.resolve(AQUI, '..');          // pasta principal do VolktraEditor
+const RAIZ = path.resolve(AQUI, '..');          // pasta principal do Rowaize Editor
 
 // ---------- abrir como PROGRAMA ----------
 //   --janela   (o .bat/atalho usa): o servidor roda escondido (sem a janela preta), abre a janela do app e fecha junto com ela
@@ -61,14 +61,14 @@ if (MODO_JANELA && !ARGS.includes('--filho') && !ARGS.includes('--console')) {
   const filho = spawn(process.execPath, [fileURLToPath(import.meta.url), ...ARGS, '--filho'], { detached: true, windowsHide: true, stdio: ['ignore', fd, fd], cwd: process.cwd() });
   filho.unref();
   const porta = Number(process.env.PORTA || 4600);
-  // espera o servidor escondido responder (ou outro VolktraEditor que já estava aberto) e fecha este console
+  // espera o servidor escondido responder (ou outro Rowaize Editor que já estava aberto) e fecha este console
   for (let i = 0; i < 80; i++) {
     await new Promise((ok) => setTimeout(ok, 500));
     try { if ((await fetch(`http://127.0.0.1:${porta}/api/info`)).ok) process.exit(0); } catch {}
-    if (filho.exitCode === 0) process.exit(0); // o endereço já era de outro VolktraEditor (ou da oficina, no meio de um conserto)
+    if (filho.exitCode === 0) process.exit(0); // o endereço já era de outro Rowaize Editor (ou da oficina, no meio de um conserto)
     if (filho.exitCode !== null) break;
   }
-  console.log('\n  O VolktraEditor não conseguiu abrir. Últimas linhas do registro (' + arqLog + '):\n');
+  console.log('\n  O Rowaize Editor não conseguiu abrir. Últimas linhas do registro (' + arqLog + '):\n');
   try { console.log(fs.readFileSync(arqLog, 'utf8').split('\n').slice(-25).join('\n')); } catch {}
   process.exit(1);
 }
@@ -838,11 +838,11 @@ const servidor = http.createServer(async (req, res) => {
       // estilo/transição que este servidor não conhece = servidor aberto antes de o estilo existir:
       // avisar em vez de trocar escondido pelo padrão (foi o que aconteceu com video-iphone/iphone3 em 11/11/2026)
       if (dados.formato === 'animado' && dados.estilo && dados.estilo !== 'livre' && !ESTILOS[dados.estilo])
-        return json(res, 400, { erro: `O estilo "${dados.estilo}" é novo e este servidor foi aberto antes dele existir. Feche a janela do VolktraEditor, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.` });
+        return json(res, 400, { erro: `O estilo "${dados.estilo}" é novo e este servidor foi aberto antes dele existir. Feche a janela do Rowaize Editor, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.` });
       if (dados.formato === 'carrossel' && dados.visual && !PALETAS[dados.visual])
-        return json(res, 400, { erro: 'Essa paleta de cores é nova e o VolktraEditor foi aberto antes dela existir. Feche a janela, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.' });
+        return json(res, 400, { erro: 'Essa paleta de cores é nova e o Rowaize Editor foi aberto antes dela existir. Feche a janela, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.' });
       if (dados.formato === 'animado' && dados.transicao && !TRANSICOES[dados.transicao])
-        return json(res, 400, { erro: `A transição "${dados.transicao}" é nova e este servidor foi aberto antes dela existir. Feche a janela do VolktraEditor, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.` });
+        return json(res, 400, { erro: `A transição "${dados.transicao}" é nova e este servidor foi aberto antes dela existir. Feche a janela do Rowaize Editor, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.` });
       const pasta = pastaDoProjeto(id);
       // "continuar": o projeto foi criado antes para baixar o vídeo pelo link; agora grava o pedido final mantendo o vídeo
       let existente = null, retomada = false;
@@ -1069,7 +1069,7 @@ const servidor = http.createServer(async (req, res) => {
     if (mb && req.method === 'POST') {
       const { ESTILOS } = await visuais();
       const estiloId = mb[1], x = ESTILOS[estiloId];
-      if (!x) return json(res, 404, { erro: 'Não achei esse estilo. Feche a janela do VolktraEditor, espere uns 30 segundos e abra de novo.' });
+      if (!x) return json(res, 404, { erro: 'Não achei esse estilo. Feche a janela do Rowaize Editor, espere uns 30 segundos e abra de novo.' });
       const d = JSON.parse((await lerCorpo(req, 50_000)) || '{}');
       const ajuste = String(d.ajuste || '').trim().slice(0, 2000);
       if (!ajuste) return json(res, 400, { erro: 'Escreva o que você quer mudar no estilo.' });
@@ -1501,13 +1501,13 @@ servidor.listen(PORTA, '127.0.0.1', () => {
   try { const n = sincronizarFontes(); if (n) console.log(`  Kit Premium: ${n} fontes copiadas para a biblioteca.`); } catch {}
   reconferirInstalacao();
   voltarPendentes(PROJETOS, (t) => console.log('  ' + t)); // editor da tela que parou no meio (programa fechado): volta ao que era
-  console.log(`\n  VolktraEditor rodando em http://localhost:${PORTA}\n  ${MODO_JANELA ? '(fecha junto com a janela do programa)' : '(feche esta janela para desligar)'}\n`);
+  console.log(`\n  Rowaize Editor rodando em http://localhost:${PORTA}\n  ${MODO_JANELA ? '(fecha junto com a janela do programa)' : '(feche esta janela para desligar)'}\n`);
   abrirInterface();
 });
 servidor.on('error', e => {
   if (e.code === 'EADDRINUSE') {
     // já estava aberto: só abre outra janela para ele
-    console.log(`O VolktraEditor já está rodando em http://localhost:${PORTA}: abrindo a janela.`);
+    console.log(`O Rowaize Editor já está rodando em http://localhost:${PORTA}: abrindo a janela.`);
     abrirInterface();
     if (MODO_JANELA) setTimeout(() => process.exit(0), 1500);
   } else console.error(e);

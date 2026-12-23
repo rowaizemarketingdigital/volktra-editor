@@ -10,7 +10,7 @@ export const EXT_THUMB = ['.jpg', '.jpeg', '.png', '.webp', '.bmp'];
 let aberta = false;
 function powershell(script) {
   if (process.platform !== 'win32') return Promise.reject(new Error('A janela de escolher arquivos só funciona no Windows. Arraste os arquivos para a tela.'));
-  if (aberta) return Promise.reject(new Error('Já tem uma janela de escolher arquivo aberta (ela pode estar atrás da janela do VolktraEditor).'));
+  if (aberta) return Promise.reject(new Error('Já tem uma janela de escolher arquivo aberta (ela pode estar atrás da janela do Rowaize Editor).'));
   aberta = true;
   return new Promise((ok, falha) => {
     execFile('powershell.exe', ['-STA', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command',

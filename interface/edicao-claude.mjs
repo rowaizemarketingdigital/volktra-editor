@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — EDITAR PELA INTERFACE (botão "Editar agora")
+// Rowaize Editor — EDITAR PELA INTERFACE (botão "Editar agora")
 // O servidor chama a IA escolhida pelo usuário (Claude Code, Codex, Antigravity ou Gemini CLI: interface\ias.mjs) em modo automático,
 // na pasta principal, pedindo para editar video-<id> seguindo o CLAUDE.md. O andamento é lido ao vivo (stream-json)
 // e guardado em video-<id>\trabalho\claude.json (a tela consulta por /api/projetos/<id>/edicao).
@@ -112,7 +112,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
   function montarPrompt(id, ajuste, temSaida, est = {}) {
     const variasVozes = (() => { try { return !!JSON.parse(fs.readFileSync(path.join(pasta(id), 'pedido.json'), 'utf8')).personagens?.lista?.length; } catch { return false; } })();
     const base = [
-      'Você está rodando SOZINHO, chamado pelo botão "Editar agora" da interface do VolktraEditor.',
+      'Você está rodando SOZINHO, chamado pelo botão "Editar agora" da interface do Rowaize Editor.',
       'Não há ninguém para responder perguntas: nunca pergunte nada, decida da melhor forma e anote as dúvidas.',
       'Antes de cada etapa, escreva UMA frase curta dizendo o que vai fazer (ex.: "Reconhecendo a fala do vídeo...").',
       'A descrição (description) de cada comando também deve ser em português, curta (o usuário vê na tela).',
@@ -495,7 +495,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
       etapa(e, 'sistema', e.status !== 'pronto' ? 'A edição parou.' : gerou ? (opcoes.textoPronto || 'Vídeo pronto!') : 'Conferido: o vídeo já estava ok (não precisou refazer).');
       try { opcoes.aoTerminar?.(id, e, { etapa: (t) => etapa(e, 'sistema', t) }); } catch (err) { etapa(e, 'sistema', 'Aviso: ' + err.message); }
       if (!e.cancelado) avisarWindows(e.status === 'pronto' ? `${(opcoes.textoPronto || 'Vídeo pronto!').replace(/!$/, '')}: ${tituloDo(pasta(id))}` : `Parou: ${tituloDo(pasta(id))}`,
-        e.status === 'pronto' ? 'Abra o VolktraEditor para conferir.' : e.erro || 'Abra o VolktraEditor para ver o que houve.');
+        e.status === 'pronto' ? 'Abra o Rowaize Editor para conferir.' : e.erro || 'Abra o Rowaize Editor para ver o que houve.');
       gravar(id);
       anotarHistorico(id, e);
       atualizarPedido(id, e.status);

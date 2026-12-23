@@ -120,7 +120,7 @@ const YT = (() => {
       const canal = estado.conexoes.find((c) => c.id === id);
       if (b.dataset.acao === 'reconectar') return conectar(id, canal.permissoes);
       if (b.dataset.acao === 'remover') {
-        if (!await confirmar(`Remover o canal "${canal.titulo}" do VolktraEditor?\n\nO acesso também é revogado no Google. Os vídeos do canal não são afetados.`)) return;
+        if (!await confirmar(`Remover o canal "${canal.titulo}" do Rowaize Editor?\n\nO acesso também é revogado no Google. Os vídeos do canal não são afetados.`)) return;
         try { await api('conexoes/' + id, { metodo: 'DELETE' }); await carregar(); msg('#yt-msg-canal', 'ok', 'Canal removido.'); }
         catch (e) { msg('#yt-msg-canal', 'erro', esc(e.message)); }
       }

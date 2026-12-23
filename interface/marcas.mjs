@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — MINHA MARCA no servidor (motor\marca.mjs guarda e aplica)
+// Rowaize Editor — MINHA MARCA no servidor (motor\marca.mjs guarda e aplica)
 //   GET    /api/marcas                         lista (a padrão primeiro)
 //   POST   /api/marcas                         { nome, padrao, cores, fontes, legenda, logoPos, logoTam, logoOpac, marcaDagua,
 //                                                vinhetasNosCortes, chamadaFinal, perfil, hashtags }  cria/atualiza

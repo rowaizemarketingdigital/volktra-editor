@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — BANCO DE MÍDIA LIVRE na tela (motor\midia.mjs faz a busca e o download)
+// Rowaize Editor — BANCO DE MÍDIA LIVRE na tela (motor\midia.mjs faz a busca e o download)
 //   GET    /api/midia/bancos              bancos, se estão ligados (chave cadastrada) e como pegar a chave
 //   POST   /api/midia/chave               { banco, chave } → testa no banco e guarda no cofre do Windows
 //   DELETE /api/midia/chave/<banco>       apaga a chave (rota própria)

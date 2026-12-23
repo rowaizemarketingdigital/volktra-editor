@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title VolktraEditor
+title Rowaize Editor
 cd /d "%~dp0"
 rem tudo dentro de ( ) : o cmd lê o bloco inteiro antes de rodar, então a atualização pode trocar este arquivo sem quebrar nada
 (
@@ -19,7 +19,7 @@ rem tudo dentro de ( ) : o cmd lê o bloco inteiro antes de rodar, então a atua
 
 :instalar
 echo.
-echo  Falta o Node.js, o programa que roda o VolktraEditor.
+echo  Falta o Node.js, o programa que roda o Rowaize Editor.
 echo.
 choice /c SN /m " Instalar agora"
 if errorlevel 2 exit /b 1

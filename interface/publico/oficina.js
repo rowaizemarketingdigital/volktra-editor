@@ -1,4 +1,4 @@
-// VolktraEditor — andamento de atualizar / voltar / consertar, com o programa fechado (quem responde é o motor\oficina.mjs).
+// Rowaize Editor — andamento de atualizar / voltar / consertar, com o programa fechado (quem responde é o motor\oficina.mjs).
 // Usado pela janela que já estava aberta (index.html) e pela página simples da própria oficina.
 const OFICINA = (() => {
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -27,7 +27,7 @@ const OFICINA = (() => {
         if (e.oficina) { ultimo = e; desenhar(e); }
         else if (e.aberto && e.desde !== desde) return location.replace('/' + location.search);
       } catch {
-        if (Date.now() - sumiu > 90_000) desenhar({ ...ultimo, linha: '', dica: 'Está demorando mais que o normal. Feche esta janela e abra pelo atalho "VolktraEditor". Se não abrir, rode o "Instalar VolktraEditor.bat".' });
+        if (Date.now() - sumiu > 90_000) desenhar({ ...ultimo, linha: '', dica: 'Está demorando mais que o normal. Feche esta janela e abra pelo atalho "Rowaize Editor". Se não abrir, rode o "Instalar VolktraEditor.bat".' });
       }
       setTimeout(olhar, 800);
     };

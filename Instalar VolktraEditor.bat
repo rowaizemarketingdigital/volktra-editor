@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title Instalar VolktraEditor
+title Instalar Rowaize Editor
 cd /d "%~dp0"
 echo.
 echo  ==========================================================
-echo     VolktraEditor - instalação
+echo     Rowaize Editor - instalação
 echo  ==========================================================
 echo   Pode rodar de novo quando quiser: só instala o que faltar.
 echo.
@@ -39,9 +39,9 @@ echo  baixar o reconhecimento de fala.
 echo.
 rem /sem-abrir = chamado por outro instalador (Kit Premium): ele continua depois daqui
 if /i "%~1"=="/sem-abrir" exit /b 0
-choice /c SN /t 20 /d S /m " Abrir o VolktraEditor agora"
+choice /c SN /t 20 /d S /m " Abrir o Rowaize Editor agora"
 if errorlevel 2 exit /b 0
-start "VolktraEditor" /min cmd /c ""%~dp0Abrir VolktraEditor.bat""
+start "Rowaize Editor" /min cmd /c ""%~dp0Abrir VolktraEditor.bat""
 exit /b 0
 
 :achar_node
@@ -57,7 +57,7 @@ for %%d in ("%ProgramFiles%\nodejs" "%LOCALAPPDATA%\Programs\nodejs") do (
 exit /b 1
 
 :sem_node
-echo  Falta o Node.js (o programa que roda o VolktraEditor).
+echo  Falta o Node.js (o programa que roda o Rowaize Editor).
 where node >nul 2>nul
 if not errorlevel 1 (
   echo  Achei um "node" que não funciona neste computador ^(resto de uma instalação antiga^):

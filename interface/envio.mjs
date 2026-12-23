@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — ENVIO DE ARQUIVOS (usado por todas as rotas que recebem um arquivo da tela)
+// Rowaize Editor — ENVIO DE ARQUIVOS (usado por todas as rotas que recebem um arquivo da tela)
 //   receberArquivo(req, destino)     grava o corpo em <destino>.parcial e só troca pelo nome certo quando chegou INTEIRO.
 //                                    Envio que cai no meio: fecha e apaga o .parcial (senão o Windows prende a pasta).
 //   nomesDoPedido(arquivos)          nome final de cada arquivo do pedido: nome repetido ganha -2, -3… e nome de resultado

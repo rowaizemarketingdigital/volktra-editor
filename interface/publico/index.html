@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VolktraEditor</title>
+<title>Rowaize Editor</title>
 <link rel="icon" href="/icone">
 <meta name="volktra-sessao" content="__VOLKTRA_SESSAO__">
 <link rel="stylesheet" href="/youtube.css">
@@ -15,10 +15,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --verde: #22F23C;
-    --verde-2: #18D332;
-    --verde-fundo: rgba(34, 242, 60, .08);
-    --verde-borda: rgba(34, 242, 60, .35);
+    --verde: #9FBDE4;
+    --verde-2: #6E8CB4;
+    --verde-fundo: rgba(159, 189, 228, .08);
+    --verde-borda: rgba(159, 189, 228, .35);
     --preto: #000;
     --fundo: #050605;
     --painel: #0c0e0c;
@@ -115,7 +115,7 @@
   .opcao .forma { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); border: 2px solid #3a443b; border-radius: 5px; transition: border-color .15s, box-shadow .15s; }
   .opcao .forma.em-pe { width: 24px; height: 42px; }
   .opcao .forma.deitada { width: 46px; height: 26px; }
-  .opcao.sel .forma { border-color: var(--verde); box-shadow: 0 0 12px rgba(34,242,60,.35); }
+  .opcao.sel .forma { border-color: var(--verde); box-shadow: 0 0 12px rgba(159, 189, 228,.35); }
   .opcao .res { display: inline-block; margin-top: 8px; font-family: Consolas, monospace; font-size: 13px; color: var(--texto-3); }
   .opcao.sel .res { color: var(--verde); }
 
@@ -179,7 +179,7 @@
   .estilo-op .mini { height: 150px; border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .m-padrao { background: linear-gradient(#050605, #0b160d); }
   .m-padrao b { font-family: 'Arial Black', sans-serif; color: #fff; font-size: 18px; position: absolute; top: 18px; }
-  .m-padrao i { width: 70%; height: 26px; border-radius: 7px; border: 1.5px solid rgba(34,242,60,.55); background: rgba(255,255,255,.06); display: block; margin-top: 8px; }
+  .m-padrao i { width: 70%; height: 26px; border-radius: 7px; border: 1.5px solid rgba(159, 189, 228,.55); background: rgba(255,255,255,.06); display: block; margin-top: 8px; }
   .m-padrao i.c1 { margin-top: 30px; }
   .m-cinetico { background: radial-gradient(circle at 50% 45%, #FF8A2A, #C2410C 50%, #3A0D03); }
   .m-cinetico small { color: #F6F1EA; font-size: 12px; font-family: var(--fonte-poppins, sans-serif); }
@@ -192,7 +192,7 @@
   .m-pixel em::first-letter { color: #FFE500; }
 
   .m-foto { background: #000; } .m-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .m-livre { background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(34,242,60,.07) 21px 22px), #0b0f0c; border: 1px dashed var(--verde-borda); align-items: flex-start !important; padding: 10px 14px; }
+  .m-livre { background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(159, 189, 228,.07) 21px 22px), #0b0f0c; border: 1px dashed var(--verde-borda); align-items: flex-start !important; padding: 10px 14px; }
   .m-livre small { font-family: Consolas, monospace; font-size: 11px; color: var(--texto-2); }
   .m-livre b { margin-top: 6px; font-size: 18px; letter-spacing: .04em; color: var(--verde); }
   .dica.livre-aviso { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--verde-fundo); border: 1px solid var(--verde-borda); color: var(--texto); }
@@ -265,7 +265,7 @@
     background: var(--verde); color: #000; font-weight: 800; font-size: 15px; letter-spacing: .02em; cursor: pointer;
     transition: transform .1s, box-shadow .2s, background .15s;
   }
-  .botao:hover:not(:disabled) { box-shadow: 0 0 24px rgba(34,242,60,.35); }
+  .botao:hover:not(:disabled) { box-shadow: 0 0 24px rgba(159, 189, 228,.35); }
   .botao:active:not(:disabled) { transform: translateY(1px); }
   .botao:disabled { background: #1f2a20; color: #4d5a4e; cursor: not-allowed; }
   .botao.fantasma { background: none; color: var(--texto); border: 1px solid var(--linha); }
@@ -336,16 +336,16 @@
   .leg-tela .v-frente.inteiro { object-fit: contain; }
   .leg-vazio { position: absolute; inset: 0; background: radial-gradient(100% 70% at 50% 30%, #263428, #0a0d0a 70%); }
   .leg-vazio span { position: absolute; left: 0; right: 0; top: 46%; text-align: center; color: #4d5a4e; font-size: 64px; font-weight: 700; }
-  .leg-tutorial { position: absolute; inset: 0; background: #050605; background-image: linear-gradient(rgba(34,242,60,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(34,242,60,.06) 2px, transparent 2px); background-size: 72px 72px; }
-  .leg-tutorial .janela { position: absolute; border: 4px solid rgba(34,242,60,.85); border-radius: 26px; overflow: hidden; background: #0f120f; box-shadow: 0 0 60px rgba(34,242,60,.35); }
+  .leg-tutorial { position: absolute; inset: 0; background: #050605; background-image: linear-gradient(rgba(159, 189, 228,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(159, 189, 228,.06) 2px, transparent 2px); background-size: 72px 72px; }
+  .leg-tutorial .janela { position: absolute; border: 4px solid rgba(159, 189, 228,.85); border-radius: 26px; overflow: hidden; background: #0f120f; box-shadow: 0 0 60px rgba(159, 189, 228,.35); }
   .leg-tutorial .janela video { object-fit: contain; }
   .leg-zona { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(45deg, rgba(255,77,77,.20) 0 30px, rgba(255,77,77,.08) 30px 60px); border-color: rgba(255,77,77,.6); border-style: dashed; border-width: 0; }
   .leg-zona.topo { top: 0; height: 250px; border-bottom-width: 4px; }
   .leg-zona.base { bottom: 0; height: 350px; border-top-width: 4px; }
   .leg-zona span { position: absolute; left: 0; right: 0; text-align: center; color: rgba(255,170,170,.9); font-size: 40px; font-weight: 700; }
   .leg-zona.topo span { bottom: 20px; } .leg-zona.base span { top: 24px; }
-  .leg-carimbo { position: absolute; left: 50%; transform: translate(-50%, -50%) rotate(-4deg); white-space: nowrap; color: rgba(34,242,60,.35); -webkit-text-stroke: 3px rgba(34,242,60,.5); font-size: 84px; }
-  .leg-linha { position: absolute; left: 0; right: 0; height: 0; border-top: 4px dashed rgba(34,242,60,.8); }
+  .leg-carimbo { position: absolute; left: 50%; transform: translate(-50%, -50%) rotate(-4deg); white-space: nowrap; color: rgba(159, 189, 228,.35); -webkit-text-stroke: 3px rgba(159, 189, 228,.5); font-size: 84px; }
+  .leg-linha { position: absolute; left: 0; right: 0; height: 0; border-top: 4px dashed rgba(159, 189, 228,.8); }
   .leg-linha::before, .leg-linha::after { content: ""; position: absolute; top: -22px; width: 18px; height: 40px; border-radius: 8px; background: var(--verde); }
   .leg-linha::before { left: 6px; } .leg-linha::after { right: 6px; }
   .leg-controles { display: grid; gap: 6px; min-width: 0; }
@@ -396,7 +396,7 @@
   .ab { display: grid; gap: 14px; }
   .ab-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .tocar { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--verde); color: #000; cursor: pointer; display: grid; place-items: center; flex: none; transition: box-shadow .2s; }
-  .tocar:hover { box-shadow: 0 0 24px rgba(34,242,60,.4); }
+  .tocar:hover { box-shadow: 0 0 24px rgba(159, 189, 228,.4); }
   .tocar svg { width: 24px; height: 24px; }
   .chave { display: inline-flex; border: 1px solid var(--linha); border-radius: 12px; padding: 4px; background: var(--fundo); }
   .chave button { border: 0; background: none; padding: 10px 18px; border-radius: 9px; cursor: pointer; color: var(--texto-2); font-weight: 700; }
@@ -509,7 +509,7 @@
 
 <aside class="lateral">
   <div class="lateral-topo">
-    <div class="logo" role="img" aria-label="VolktraEditor"></div>
+    <div class="logo" role="img" aria-label="Rowaize Editor"></div>
     <button class="lateral-recolher" id="lateral-recolher" title="Recolher o menu (só ícones)" aria-label="Recolher o menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
     </button>
@@ -642,7 +642,7 @@
     <select class="campo sel-modelo" title="Qual modelo da IA faz tudo que você pede no programa"></select>
     <div class="menu-titulo tit-esforco" style="padding:10px 0 6px">Esforço do Claude</div>
     <select class="campo sel-esforco" title="Quanto a IA pensa antes de fazer: mais esforço = mais caprichado, mais demorado e gasta mais"></select>
-    <div class="uso-ia" title="Quanto já foi usado da sua conta (quando a IA informa) e quantos tokens o VolktraEditor gastou"></div>
+    <div class="uso-ia" title="Quanto já foi usado da sua conta (quando a IA informa) e quantos tokens o Rowaize Editor gastou"></div>
     </div>
   </div>
   <div class="lateral-rodape"><span class="ponto"></span> Motor local ligado · 9:16 e 16:9</div>
@@ -712,7 +712,7 @@
         <label class="ig-check"><input type="checkbox" id="n-recorte-usar"> Usar só uma área do vídeo</label>
         <div class="c-editor escondido" id="n-recorte-editor">
           <div class="c-marcar-col">
-            <div class="rotulo">Marque a <b style="color:#22F23C">área</b> — arraste para mover, puxe o canto para mudar o tamanho</div>
+            <div class="rotulo">Marque a <b style="color:#9FBDE4">área</b> — arraste para mover, puxe o canto para mudar o tamanho</div>
             <div class="c-marcar" id="n-marcar">
               <video id="n-quadro" muted playsinline preload="auto"></video>
               <div class="c-ret cam" id="n-ret"><span>ÁREA</span><i></i></div>
@@ -1469,7 +1469,7 @@ JOÃO: ___">+ Falas de personagens</button>
   <section class="tela" id="tela-carrossel">
     <div class="formulario">
       <h1>Carrossel <em>/ post</em></h1>
-      <p class="sub">Slides em imagem para o Instagram, TikTok (modo foto) e LinkedIn. Você manda o assunto (ou o texto de cada slide) e o Claude monta capa, conteúdo e chamada final, com as cores e fontes do VolktraEditor.</p>
+      <p class="sub">Slides em imagem para o Instagram, TikTok (modo foto) e LinkedIn. Você manda o assunto (ou o texto de cada slide) e o Claude monta capa, conteúdo e chamada final, com as cores e fontes do Rowaize Editor.</p>
       <div class="form-grade">
         <div class="bloco">
           <h2><span class="num">1</span> Nome</h2>
@@ -1561,7 +1561,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
           <div class="atalhos unico" id="th-formato" style="margin:0 0 14px"><button class="chip sel" data-v="16x9">YouTube 16:9 (1280×720)</button><button class="chip" data-v="9x16">Capa 9:16 (Reels/TikTok)</button></div>
           <div class="rotulo">De onde vem a imagem</div>
           <div class="th-origens" id="th-origem">
-            <button class="th-origem sel" data-v="projeto"><b>🎬 Vídeo de um projeto</b><span>um quadro de um vídeo seu do VolktraEditor</span></button>
+            <button class="th-origem sel" data-v="projeto"><b>🎬 Vídeo de um projeto</b><span>um quadro de um vídeo seu do Rowaize Editor</span></button>
             <button class="th-origem" data-v="video"><b>📁 Anexar vídeo</b><span>qualquer vídeo do computador: escolha o quadro</span></button>
             <button class="th-origem" data-v="imagem"><b>🖼 Anexar imagem</b><span>uma foto ou print (PNG, JPG, WEBP)</span></button>
             <button class="th-origem" data-v="fundo"><b>🎨 Fundo pronto</b><span>um fundo gerado nas suas cores; depois solte imagens e textos por cima</span></button>
@@ -2474,15 +2474,15 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 
         <h3 class="yt-opcao">Opção 1: app Externo publicado <small>(o jeito clássico)</small></h3>
         <ol class="yt-passos">
-          <li><b>Crie um projeto</b> no <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud Console</a> (nome sugerido: "VolktraEditor"). Não precisa cadastrar cartão.</li>
+          <li><b>Crie um projeto</b> no <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud Console</a> (nome sugerido: "Rowaize Editor"). Não precisa cadastrar cartão.</li>
           <li><b>Ative as duas APIs</b> nesse projeto: <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> e <a href="https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com" target="_blank" rel="noopener">YouTube Analytics API</a> (botão "Ativar").</li>
           <li><b>Crie uma API key</b> em <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credenciais</a> → "Criar credenciais" → "Chave de API". Depois clique na chave → "Restrições de API" → "Restringir chave" e marque só <b>YouTube Data API v3</b> e <b>YouTube Analytics API</b>. Cole a chave aqui em cima.</li>
           <li><b>Configure a tela de consentimento</b> em <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a>: nome do app, seu e-mail, público <b>Externo</b>.
-            <br><b>Na Identidade visual (Branding):</b> <b>não precisa de logo</b>, deixe sem. Se pedir os endereços do app, pode usar os do site do VolktraEditor:
+            <br><b>Na Identidade visual (Branding):</b> <b>não precisa de logo</b>, deixe sem. Se pedir os endereços do app, pode usar os do site do Rowaize Editor:
             página inicial <code>https://volktra-editor-web-page.pages.dev/</code>, política de privacidade <code>https://volktra-editor-web-page.pages.dev/politica-de-privacidade</code>
             e domínio autorizado <code>volktra-editor-web-page.pages.dev</code>.
             <br>Depois, em <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Público</a>, clique em <b>"Publicar app"</b> e confirme (status "Em produção"). <b>Não pule esta parte:</b> com o app em "Teste", o Google bloqueia o login com "Erro 403: access_denied" (a não ser que a conta esteja em "Usuários de teste") e ainda desconecta os canais a cada 7 dias.</li>
-          <li><b>Crie o cliente OAuth</b> em <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clientes</a> → "Criar cliente" → tipo <b>App para computador</b> (Desktop app). Copie o <b>ID do cliente</b> e a <b>Chave secreta</b> e cole aqui em cima. Não precisa cadastrar endereço de retorno: o VolktraEditor usa <code id="yt-redirect"></code>, que o Google libera sozinho para apps de computador.</li>
+          <li><b>Crie o cliente OAuth</b> em <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clientes</a> → "Criar cliente" → tipo <b>App para computador</b> (Desktop app). Copie o <b>ID do cliente</b> e a <b>Chave secreta</b> e cole aqui em cima. Não precisa cadastrar endereço de retorno: o Rowaize Editor usa <code id="yt-redirect"></code>, que o Google libera sozinho para apps de computador.</li>
           <li class="importante"><b>No login:</b> como o app é seu e não passou pela verificação do Google, aparece o aviso "o Google não verificou este app". É normal: clique em <b>"Avançado" → "Acessar … (não seguro)"</b> e deixe todas as permissões marcadas. Não precisa pedir verificação (vale para até 100 contas).</li>
         </ol>
         <p class="dica" style="margin:14px 0 0">Depois: "Salvar" → "+ Conectar canal" → "Testar credenciais". A cota grátis é de 10.000 créditos por dia por projeto.</p>
@@ -2493,7 +2493,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
           <li><b>Copie o Client ID e o Client Secret</b> antes de fechar a janela.</li>
           <li><b>Ative as duas APIs</b>, com o projeto novo selecionado no topo: em APIs e serviços → <a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener">Biblioteca</a>, ative <b>YouTube Data API v3</b> e <b>YouTube Analytics API</b>.</li>
           <li><b>Crie a API key</b> em <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credenciais</a> → "Criar credenciais" → "Chave de API". Restrinja a chave só às duas APIs do YouTube.</li>
-          <li><b>Configure o VolktraEditor</b>: cole aqui em cima a API key, o Client ID e o Client Secret e clique em <b>Salvar</b>.</li>
+          <li><b>Configure o Rowaize Editor</b>: cole aqui em cima a API key, o Client ID e o Client Secret e clique em <b>Salvar</b>.</li>
           <li><b>Conecte</b>: clique em <b>"+ Conectar canal"</b>, escolha a mesma conta e o canal certo e marque todas as permissões.</li>
           <li><b>Libere cada função</b>: cada tela pede a própria permissão (Painel, Upload, SEO, Engajamento). Clique em <b>"Dar permissão"</b> quando aparecer.</li>
         </ol>
@@ -2513,7 +2513,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
         <summary>Privacidade e termos</summary>
         <div class="yt-priv">
           <p>A área YouTube usa os <b>YouTube API Services</b>. Ao conectar um canal você também concorda com os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termos de Serviço do YouTube</a> e com a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>.</p>
-          <p><b>O que o VolktraEditor faz com seus dados:</b> tudo fica só neste computador. As credenciais e os tokens de acesso ficam cifrados no cofre do Windows; métricas, buscas e a fila de upload ficam num banco local em <code>%APPDATA%\VolktraEditor\youtube</code>. Nada é enviado para servidores do VolktraEditor (não existem): o programa fala direto com o Google. Dados públicos de outros canais (buscas, vídeos) são apagados do cache em até 30 dias.</p>
+          <p><b>O que o Rowaize Editor faz com seus dados:</b> tudo fica só neste computador. As credenciais e os tokens de acesso ficam cifrados no cofre do Windows; métricas, buscas e a fila de upload ficam num banco local em <code>%APPDATA%\VolktraEditor\youtube</code>. Nada é enviado para servidores do Rowaize Editor (não existem): o programa fala direto com o Google. Dados públicos de outros canais (buscas, vídeos) são apagados do cache em até 30 dias.</p>
           <p><b>Para tirar o acesso</b>: "Remover" no canal aqui em cima (revoga no Google) ou, a qualquer hora, em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
         </div>
       </details>
@@ -2525,7 +2525,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
   <!-- ================= ATUALIZAÇÕES (motoratualizar.mjs + interfaceatualizacoes.mjs; tela no ferramentas.js, módulo AT) ================= -->
   <section class="tela" id="tela-atualizacao">
     <h1><em>Atualizações</em></h1>
-    <p class="sub">Versões novas do VolktraEditor, com correções e coisas novas. Atualizar <b>não mexe</b> nos seus vídeos, projetos, sons, fontes, marcas e contas conectadas.</p>
+    <p class="sub">Versões novas do Rowaize Editor, com correções e coisas novas. Atualizar <b>não mexe</b> nos seus vídeos, projetos, sons, fontes, marcas e contas conectadas.</p>
     <div class="form-grade">
       <div class="bloco">
         <h2>Sua versão</h2>
@@ -2538,7 +2538,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
         <p class="dica" style="margin-left:0">O programa confere sozinho uma vez por dia. Recebeu o pacote <b>VolktraEditor-x.y.z.zip</b> por outro caminho? Use "Tenho o arquivo .zip".</p>
         <h2 style="margin-top:22px">🔧 Algo não funciona?</h2>
         <p class="dica" style="margin-left:0">Fecha o programa, reinstala as bibliotecas, confere tudo e abre de novo.</p>
-        <div class="at-acoes"><button class="botao fantasma btn-consertar">Consertar o VolktraEditor</button></div>
+        <div class="at-acoes"><button class="botao fantasma btn-consertar">Consertar o Rowaize Editor</button></div>
         <h2 style="margin-top:22px">⭐ Kit Premium</h2>
         <p class="dica" id="kit-status" style="margin-left:0">Conferindo…</p>
         <div class="msg-fonte" id="at-msg"></div>
@@ -2592,7 +2592,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
       <div class="bloco">
         <h2>🔧 Consertar tudo</h2>
         <p class="dica" style="margin-left:0">Fecha o programa, reinstala as bibliotecas, confere tudo e abre de novo. Seus vídeos, projetos e contas não são mexidos.</p>
-        <div class="at-acoes"><button class="botao btn-consertar">Consertar o VolktraEditor</button><button class="botao fantasma" id="sd-atalho">Criar atalho na Área de Trabalho</button></div>
+        <div class="at-acoes"><button class="botao btn-consertar">Consertar o Rowaize Editor</button><button class="botao fantasma" id="sd-atalho">Criar atalho na Área de Trabalho</button></div>
         <h2 style="margin-top:22px">🧾 Relatório para o suporte</h2>
         <p class="dica" style="margin-left:0">Junta a versão, o que está faltando e os últimos erros. Seu nome de usuário, e-mails, chaves e nomes de projeto são tirados.</p>
         <div class="at-acoes"><button class="botao fantasma" id="sd-relatorio">Copiar relatório do problema</button><span id="sd-copiado" class="dica" style="margin:0"></span></div>
@@ -2605,7 +2605,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
   <section class="tela" id="tela-lista">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
       <div><h1>Meus <em>vídeos</em></h1>
-      <p class="sub">Todos os projetos da pasta do VolktraEditor.</p></div>
+      <p class="sub">Todos os projetos da pasta do Rowaize Editor.</p></div>
       <button class="botao fantasma" id="btn-limpeza" title="Apaga os arquivos temporários que o programa refaz sozinho e libera espaço no disco">🧹 Limpar arquivos temporários</button>
     </div>
     <div class="mv-filtros" id="mv-filtros">
@@ -2903,7 +2903,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 
 <div class="modal escondido" id="m-yt-projetos">
   <div class="painel-edicao">
-    <div class="pe-topo"><div><h2 style="margin-top:0">Vídeos prontos</h2><div class="meta">Vídeos editados no VolktraEditor (Meus vídeos). O título e o roteiro vão junto para o Claude sugerir o SEO.</div></div></div>
+    <div class="pe-topo"><div><h2 style="margin-top:0">Vídeos prontos</h2><div class="meta">Vídeos editados no Rowaize Editor (Meus vídeos). O título e o roteiro vão junto para o Claude sugerir o SEO.</div></div></div>
     <div class="yu-projetos" id="yup-lista"></div>
     <div class="acoes">
       <button class="botao fantasma" id="yup-cancelar">Cancelar</button>
@@ -3373,7 +3373,7 @@ function criarWebcam(alvo, { orientacao = () => 'vertical', video = () => null }
     if (v?.url && fundo.readyState >= 2) {
       const s = Math.max(cv.width / fundo.videoWidth, cv.height / fundo.videoHeight);
       pc.drawImage(fundo, (cv.width - fundo.videoWidth * s) / 2, (cv.height - fundo.videoHeight * s) / 2, fundo.videoWidth * s, fundo.videoHeight * s);
-    } else { pc.fillStyle = '#22F23C33'; pc.font = '600 13px system-ui'; pc.textAlign = 'center'; pc.fillText('seu vídeo', cv.width / 2, cv.height / 2); }
+    } else { pc.fillStyle = '#9FBDE433'; pc.font = '600 13px system-ui'; pc.textAlign = 'center'; pc.fillText('seu vídeo', cv.width / 2, cv.height / 2); }
     // legenda (referência)
     pc.fillStyle = '#fff'; pc.font = `900 ${Math.round((hz ? 76 : 92) * k)}px "Arial Black", system-ui`; pc.textAlign = 'center'; pc.textBaseline = 'middle';
     pc.strokeStyle = '#000'; pc.lineWidth = 3; pc.strokeText('LEGENDA', cv.width / 2, (hz ? 870 : 1440) * k); pc.fillText('LEGENDA', cv.width / 2, (hz ? 870 : 1440) * k);
@@ -3463,7 +3463,7 @@ function enviarArquivo(id, item, tipo, salvo = item.arquivo.name) {
     item.barra?.classList.remove('escondido');
     x.upload.onprogress = e => { if (e.lengthComputable && item.barra) item.barra.firstElementChild.style.width = (e.loaded / e.total * 100) + '%'; };
     x.onload = () => x.status < 300 ? ok() : falha(new Error(tipo === 'webcam' && x.status === 404 && !/Projeto/.test(x.responseText)
-      ? 'A webcam é nova e o VolktraEditor foi aberto antes dela existir. Feche a janela, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.'
+      ? 'A webcam é nova e o Rowaize Editor foi aberto antes dela existir. Feche a janela, espere uns 30 segundos, abra de novo pelo atalho e envie outra vez.'
       : JSON.parse(x.responseText || '{}').erro || 'Falha no envio de ' + item.arquivo.name));
     x.onerror = () => falha(new Error(`O envio de ${item.arquivo.name} foi interrompido.`));
     x.send(item.arquivo);
@@ -3503,7 +3503,7 @@ async function enviarPedido(form, dados, videos, narracao, materiais = [], poses
     irPara('sucesso');
     atualizarContador();
   } catch (e) {
-    erro.textContent = /fetch|network/i.test(e.message) ? 'Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'
+    erro.textContent = /fetch|network/i.test(e.message) ? 'Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'
       : e.message + (criado ? ' Clique em enviar de novo: continua de onde parou.' : '');
     btn.disabled = false;
   } finally {
@@ -4418,7 +4418,7 @@ const V = (() => {
           st.barra?.classList.remove('escondido');
           x.upload.onprogress = e => { if (e.lengthComputable && st.barra) st.barra.firstElementChild.style.width = (e.loaded / e.total * 100) + '%'; };
           x.onload = () => x.status < 300 ? ok() : falha(new Error(JSON.parse(x.responseText || '{}').erro || 'Falha no envio'));
-          x.onerror = () => falha(new Error('Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'));
+          x.onerror = () => falha(new Error('Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'));
           x.send(st.arquivo);
         });
         st.id = d.id; st.original = st.arquivo.name;
@@ -4537,7 +4537,7 @@ const V = (() => {
     $('#v-resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
     await Promise.all([
       desenharOnda($('#v-onda-orig canvas'), audio.orig.src, '#9aa39b'),
-      desenharOnda($('#v-onda-novo canvas'), audio.novo.src, '#22F23C'),
+      desenharOnda($('#v-onda-novo canvas'), audio.novo.src, '#9FBDE4'),
     ]);
     if (tocarJa) audio.novo.play().catch(() => {});
   }
@@ -4665,7 +4665,7 @@ const R = (() => {
       $('#r-guardar').classList.toggle('escondido', !$('#r-perfil').value); $('#r-guardar').disabled = false; $('#r-guardar').textContent = '⭐ Guardar no perfil';
       pedindo = null; terminar(true);
     } catch (e) {
-      const msg = e.name === 'AbortError' ? 'Cancelado.' : /fetch|network/i.test(e.message) ? 'Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.' : e.message;
+      const msg = e.name === 'AbortError' ? 'Cancelado.' : /fetch|network/i.test(e.message) ? 'Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.' : e.message;
       $('#r-erro').textContent = msg;
       pedindo = null; terminar(false, msg);
     } finally {
@@ -4676,7 +4676,7 @@ const R = (() => {
   let perfis = [], editando = null; // editando = { id?, modelos: [{ nome, texto }] }
   const PADROES = () => ({ tipo: valorUnico($('#r-tipo')), duracao: valorUnico($('#r-duracao')), tom: valorUnico($('#r-tom')),
     publico: $('#r-publico').value.trim(), chamada: $('#r-chamada').value.trim() });
-  const pj = async (url, op = {}) => { const r = await fetch(url, op); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erro || 'Não consegui falar com o VolktraEditor.'); return j; };
+  const pj = async (url, op = {}) => { const r = await fetch(url, op); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erro || 'Não consegui falar com o Rowaize Editor.'); return j; };
   function resumo() {
     const p = perfis.find((x) => x.id === $('#r-perfil').value), el = $('#r-perfil-resumo');
     $('#r-perfil-editar').disabled = !p;  $('#r-perfil-editar').title = p ? '' : 'Escolha um perfil primeiro.';
@@ -4813,7 +4813,7 @@ const B = (() => {
     item.barra?.classList.remove('escondido');
     x.upload.onprogress = e => { if (e.lengthComputable && item.barra) item.barra.firstElementChild.style.width = (e.loaded / e.total * 100) + '%'; };
     x.onload = () => x.status < 300 ? ok() : falha(new Error(JSON.parse(x.responseText || '{}').erro || 'Falha no envio de ' + item.arquivo.name));
-    x.onerror = () => falha(new Error('Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'));
+    x.onerror = () => falha(new Error('Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'));
     x.send(item.arquivo);
   });
   $('#b-enviar').onclick = async () => {
@@ -5128,10 +5128,10 @@ const EB = (() => {
     try {
       const r = await fetch('/api/estilos/biblioteca/novo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome, descricao, modelo: MODELO }) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) { $('#en-erro').textContent = r.status === 404 && !d.erro ? 'Este programa foi aberto antes desta opção existir. Feche a janela do VolktraEditor, espere uns 30 segundos e abra de novo pelo atalho.' : d.erro || 'Não consegui começar.'; return; }
+      if (!r.ok) { $('#en-erro').textContent = r.status === 404 && !d.erro ? 'Este programa foi aberto antes desta opção existir. Feche a janela do Rowaize Editor, espere uns 30 segundos e abra de novo pelo atalho.' : d.erro || 'Não consegui começar.'; return; }
       $('#m-estilo-novo').classList.add('escondido'); $('#en-nome').value = ''; $('#en-txt').value = '';
       abrirEdicao(d.pasta, 'estilo'); eb.carregar();
-    } catch { $('#en-erro').textContent = 'Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'; }
+    } catch { $('#en-erro').textContent = 'Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'; }
     finally { btn.disabled = false; }
   };
 
@@ -5161,11 +5161,11 @@ const EB = (() => {
       const r = await fetch(`/api/estilos/biblioteca/${encodeURIComponent(x.id)}/ajustar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ajuste, modo: m, nome: $('#ea-nome').value.trim(), modelo: MODELO }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) {
-        $('#ea-erro').textContent = r.status === 404 && !d.erro ? 'Este programa foi aberto antes desta tela existir. Feche a janela do VolktraEditor, espere uns 30 segundos e abra de novo pelo atalho.' : d.erro || 'Não consegui começar.';
+        $('#ea-erro').textContent = r.status === 404 && !d.erro ? 'Este programa foi aberto antes desta tela existir. Feche a janela do Rowaize Editor, espere uns 30 segundos e abra de novo pelo atalho.' : d.erro || 'Não consegui começar.';
         return;
       }
       fechar(); abrirEdicao(d.pasta, 'estilo'); eb.carregar();
-    } catch (e) { $('#ea-erro').textContent = 'Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'; }
+    } catch (e) { $('#ea-erro').textContent = 'Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'; }
     finally { btn.disabled = false; }
   };
   return eb;
@@ -5297,7 +5297,7 @@ function excluirProjeto(id) {
       fechar();
       if (!d.lixeira) avisar((so ? 'Cortes excluídos.' : 'Vídeo excluído.') + ' Era grande demais para a Lixeira (ou o disco não tem Lixeira), então foi apagado de vez.');
     } catch (e) {
-      $('#ex-erro').textContent = /fetch|network/i.test(e.message) ? 'Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.' : e.message;
+      $('#ex-erro').textContent = /fetch|network/i.test(e.message) ? 'Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.' : e.message;
       btn.disabled = false; btn.textContent = 'Excluir';
     }
     carregarLista().catch(() => {});
@@ -5335,7 +5335,7 @@ function excluirEstilo({ nome, estilo, pasta, fabrica }) {
       fechar();
       if (!d.lixeira) avisar('Estilo excluído. A pasta dele era grande demais para a Lixeira (ou o disco não tem Lixeira), então foi apagada de vez.');
     } catch (e) {
-      $('#ex-erro').textContent = /fetch|network/i.test(e.message) ? 'Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.' : e.message;
+      $('#ex-erro').textContent = /fetch|network/i.test(e.message) ? 'Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.' : e.message;
       btn.disabled = false; btn.textContent = 'Excluir';
     }
     EB.carregar().catch(() => {}); B.carregar().catch(() => {}); AN.atualizarEstilos?.();
@@ -5344,7 +5344,7 @@ function excluirEstilo({ nome, estilo, pasta, fabrica }) {
 // Meus vídeos → 🧹 Limpar arquivos temporários: mede por trás (com andamento) e só apaga no "Limpar"
 async function abrirLimpeza() {
   const m = $('#m-limpeza'), btn = $('#lp-confirmar'), corpo = $('#lp-corpo'), erro = $('#lp-erro');
-  const sem = 'Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.';
+  const sem = 'Sem conexão com o Rowaize Editor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.';
   const versaoAntiga = 'O programa aberto é de uma versão anterior. Feche a janela, espere uns 30 segundos e abra de novo pelo atalho; depois tente de novo.';
   erro.textContent = ''; btn.disabled = true; btn.textContent = 'Limpar';
   corpo.innerHTML = '<p class="dica" style="margin:0">Medindo quanto espaço dá para liberar…</p>';
@@ -5518,7 +5518,7 @@ montarModelos();
 
 /* ================= MOSTRADOR DE USO DA IA (menu lateral) =================
    Quanto já foi usado da conta, ao vivo (Claude: janela de 5 horas e semana, pelo "claude -p /usage", que não gasta nada; Antigravity: semana)
-   e os tokens que o VolktraEditor gastou hoje e em 7 dias (todas as IAs). GET /api/ia/uso (interface\ias.mjs → usoIA). */
+   e os tokens que o Rowaize Editor gastou hoje e em 7 dias (todas as IAs). GET /api/ia/uso (interface\ias.mjs → usoIA). */
 const fmtTokens = (n) => { n = +n || 0; if (n < 1000) return String(n); if (n < 1e6) return (n / 1000).toFixed(n < 10000 ? 1 : 0).replace('.', ',').replace(/,0$/, '') + ' mil'; return (n / 1e6).toFixed(1).replace('.', ',').replace(/,0$/, '') + ' mi'; };
 const quandoRenova = (t) => {
   if (!t) return '';
@@ -5546,7 +5546,7 @@ async function montarUso() {
   const t = (x) => `${fmtTokens(x.tokens)} tokens${x.tarefas ? ` · ${x.tarefas} ${x.tarefas > 1 ? 'tarefas' : 'tarefa'}` : ''}`;
   partes.push(`<div class="uso-linha"><span>Hoje</span><b>${t(u.hoje)}</b></div>`, `<div class="uso-linha"><span>7 dias</span><b>${t(u.semana)}</b></div>`);
   caixa.innerHTML = partes.join('');
-  caixa.title = `Tokens = tudo que o ${u.nome} leu e escreveu nas tarefas do VolktraEditor (inclui a releitura do que já estava no cache, que pesa pouco na cota).`;
+  caixa.title = `Tokens = tudo que o ${u.nome} leu e escreveu nas tarefas do Rowaize Editor (inclui a releitura do que já estava no cache, que pesa pouco na cota).`;
 }
 setInterval(() => { if (!document.hidden) montarUso(); }, 60_000);
 // tipo: 'video' (Editar agora / ajustar / conferir) ou 'estilo' (Importar biblioteca: criar estilo novo)

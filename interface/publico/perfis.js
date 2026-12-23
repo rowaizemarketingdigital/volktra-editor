@@ -1,4 +1,4 @@
-// VolktraEditor — PERFIS DE CANAL (servidor: interface\perfis.mjs)
+// Rowaize Editor — PERFIS DE CANAL (servidor: interface\perfis.mjs)
 //   - tela "Perfis de canal": ver/editar o padrão de cada canal (formato, visual, som, arquivos fixos, regras, modelo aprovado);
 //   - janela "✨ Criar perfil com a IA": descrição + vídeos de referência / link / um vídeo pronto → a IA escreve a proposta
 //     (+ o vídeo piloto no vídeo animado), o usuário confere e salva;
@@ -13,7 +13,7 @@ const PF = (() => {
   const FORMAS = { retangulo: 'Retângulo', quadrado: 'Quadrado', circulo: 'Círculo', original: 'Original (quadro inteiro)' };
   const quando = (iso) => { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch { return ''; } };
   async function lerJson(r) {
-    const t = await r.text(); let d; try { d = JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o VolktraEditor, espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); }
+    const t = await r.text(); let d; try { d = JSON.parse(t); } catch { throw new Error(r.status === 404 ? 'O programa aberto é de antes desta atualização. Feche o Rowaize Editor, espere uns segundos e abra de novo.' : (t.trim().slice(0, 200) || 'resposta inválida do programa')); }
     if (!r.ok) throw new Error(d.erro || 'Não deu certo.');
     return d;
   }
@@ -411,7 +411,7 @@ const PF = (() => {
       x.open('PUT', `/api/perfis/${id}/arquivo?papel=${papel}&nome=${encodeURIComponent(f.name)}`);
       x.upload.onprogress = (e) => { if (barra && e.lengthComputable) { barra.classList.remove('escondido'); barra.firstElementChild.style.width = (e.loaded / e.total * 100) + '%'; } };
       x.onload = () => (x.status < 300 ? ok() : falha(new Error((() => { try { return JSON.parse(x.responseText).erro; } catch { return ''; } })() || 'Falha no envio de ' + f.name)));
-      x.onerror = () => falha(new Error('Sem conexão com o VolktraEditor.'));
+      x.onerror = () => falha(new Error('Sem conexão com o Rowaize Editor.'));
       x.send(f);
     });
   }

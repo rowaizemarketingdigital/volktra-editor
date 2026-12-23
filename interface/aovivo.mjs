@@ -1,5 +1,5 @@
 // =====================================================================================
-// VolktraEditor — LIVE AO VIVO no servidor (Cortes para Shorts)
+// Rowaize Editor — LIVE AO VIVO no servidor (Cortes para Shorts)
 // Liga a tela ao motor\aovivo.mjs (que grava e reconhece a fala, sem IA) e agenda os cortes durante a live:
 //   POST   /api/projetos/<id>/aovivo          { link, cortesACada, modelo }  começa a gravar (a partir de agora)
 //   GET    /api/projetos/<id>/aovivo          estado (gravando/encerrando/encerrada/parado/erro, minutos, fala, cortes)
