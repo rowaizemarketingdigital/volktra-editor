@@ -503,7 +503,7 @@ trechos da legenda em que ficou com dúvida.
 ### Opção 2 — pelo Git
 
 ```powershell
-git clone https://github.com/o-dev-oculto/volktra-editor.git
+git clone https://github.com/rowaizemarketingdigital/volktra-editor.git
 cd volktra-editor
 .\"Instalar VolktraEditor.bat"
 ```

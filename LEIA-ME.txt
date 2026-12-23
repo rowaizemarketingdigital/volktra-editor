@@ -18,7 +18,7 @@ ALGO NAO FUNCIONA?
 
 ATUALIZAR (versao nova)
   Seus videos, projetos, sons, fontes e marcas NAO sao mexidos.
-  A versao nova vem sempre do GitHub (github.com/o-dev-oculto/volktra-editor).
+  A versao nova vem sempre do GitHub (github.com/rowaizemarketingdigital/volktra-editor).
   - Dois cliques em "Atualizar VolktraEditor.bat" (na pasta do programa):
     confere no GitHub, mostra o que mudou e atualiza. Se a pasta foi baixada
     com "git clone", ele usa o git; se foi baixada como .zip, baixa o .zip

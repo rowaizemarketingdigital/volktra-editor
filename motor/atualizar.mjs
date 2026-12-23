@@ -1,7 +1,7 @@
 // =====================================================================================
 // VolktraEditor — ATUALIZAÇÃO. Só Node puro: funciona mesmo com node_modules quebrado.
 //
-// A versão nova vem SEMPRE do GitHub (ramo main de o-dev-oculto/volktra-editor):
+// A versão nova vem SEMPRE do GitHub (ramo main de rowaizemarketingdigital/volktra-editor):
 //   - pasta clonada com git (tem .git e o git está instalado): git fetch + avança para o main do GitHub. Arquivo do programa
 //     mudado neste computador que a versão nova também muda → o do usuário é guardado (projetos\atualizacao-<versão>\seu\)
 //     e volta pelo Claude; mudanças em arquivos que a versão nova não mexe continuam onde estão. Commits locais ficam num ramo
@@ -45,7 +45,7 @@ export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const PASTA_APP = path.join(process.env.APPDATA || path.join(os.homedir(), '.config'), 'VolktraEditor');
 export const PASTA_ATU = path.join(PASTA_APP, 'atualizacao');
 // de onde vem a versão nova: o repositório do GitHub (VOLKTRA_REPO_ATUALIZACAO troca, VOLKTRA_GIT_ATUALIZACAO troca o endereço do git: testes)
-export const REPO = process.env.VOLKTRA_REPO_ATUALIZACAO || 'o-dev-oculto/volktra-editor';
+export const REPO = process.env.VOLKTRA_REPO_ATUALIZACAO || 'rowaizemarketingdigital/volktra-editor';
 const RAMO = 'main';
 const URL_GIT = process.env.VOLKTRA_GIT_ATUALIZACAO || `https://github.com/${REPO}.git`;
 const REF_GIT = 'refs/volktra/atualizacao'; // onde o fetch guarda o main do GitHub quando o "origin" da pasta é outro

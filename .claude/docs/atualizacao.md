@@ -7,7 +7,7 @@ Código: **`motor\atualizar.mjs`** (só Node puro, sem `node_modules`: funciona 
 módulo `AT` no `ferramentas.js`). Dados em `%APPDATA%\VolktraEditor\atualizacao\`.
 
 ## De onde vem a versão nova: o GitHub
-- Sempre do ramo `main` de `o-dev-oculto/volktra-editor` (`REPO` no atualizar.mjs). "Tem atualização" = o commit do GitHub é mais novo
+- Sempre do ramo `main` de `rowaizemarketingdigital/volktra-editor` (`REPO` no atualizar.mjs). "Tem atualização" = o commit do GitHub é mais novo
   que o instalado (não depende do número da versão; só nunca volta para uma versão MAIS VELHA). As novidades mostradas são os títulos
   dos commits: **escrever títulos de commit que o cliente entende** (em português, o que mudou para ele).
 - **Pasta com git** (`.git` + git instalado; quem fez `git clone`): `git fetch` (pelo `origin` se ele aponta para o repositório oficial,
