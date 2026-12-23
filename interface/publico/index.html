@@ -3977,6 +3977,7 @@ const N = (() => {
       webcam: wc.valor(),
     }, videos.itens, formato === 'video-narracao' ? narr.item : null, [], [], wc.item);
   };
+  $('#n-formato .opcao[data-v="somente-video"]').click(); // já vem em "Somente vídeo" (o aviso "Escolha o formato" confundia)
   return {
     limpar() {
       formato = null; videos.limpar(); narr.limpar();
@@ -3984,7 +3985,8 @@ const N = (() => {
       $$('#n-formato .opcao, #n-plataformas .chip').forEach(o => o.classList.remove('sel'));
       $('#n-bloco-narracao').classList.add('escondido'); $('#n-num-legenda').textContent = '5'; $('#n-num-roteiro').textContent = '6';
       ori.escolher('vertical'); leg.limpar(); rc.limpar(); wc.limpar(); escolherUnico($('#n-fundo'), ''); escolherUnico($('#n-rosto'), '');
-      escolherUnico($('#n-musica'), ''); escolherUnico($('#n-modelo'), ''); $('#n-modelo-desc').classList.add('escondido'); escolherUnico($('#n-enxugar'), 'nao'); $('#n-bloco-enxugar').classList.add('escondido'); validar();
+      escolherUnico($('#n-musica'), ''); escolherUnico($('#n-modelo'), ''); $('#n-modelo-desc').classList.add('escondido'); escolherUnico($('#n-enxugar'), 'nao'); $('#n-bloco-enxugar').classList.add('escondido');
+      $('#n-formato .opcao[data-v="somente-video"]').click(); // volta ao padrão (chama o validar)
     },
   };
 })();
